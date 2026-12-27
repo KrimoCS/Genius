@@ -42,7 +42,7 @@ function Privacy() {
       <h3>What we use</h3>
       <p>
         Your classes, deadlines, instructions, study materials, drafts,
-        completion status, time zone and motion settings make up your planner.
+        completion status and time zone make up your planner.
         File reading, text recognition, guide creation and draft preparation run
         in your browser. Original files stay on your device.
       </p>
@@ -309,8 +309,8 @@ function Help() {
       <h3>Accessibility</h3>
       <p>
         Use Tab and Shift + Tab to move through controls. Press Escape to close
-        dialogs. The background follows your device’s reduced motion preference
-        and has a pause button. You can paste text instead of uploading a file
+        dialogs. With reduced motion enabled on your device, the background
+        colors fade in place. You can paste text instead of uploading a file
         or using a microphone. To report a barrier, choose Accessibility
         assistance below.
       </p>

@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { z } from "zod";
 
 import { empty } from "../lib/freethink/model";
-import { json, owner, storageRequest } from "./policy";
+import { json, owner, storageByteLimit, storageRequest } from "./policy";
 export const dynamic = "force-dynamic";
 const key = z.string().min(1).max(96),
   title = z.string().trim().min(1).max(500);
@@ -72,6 +72,8 @@ const data = z
     const courses = new Set(p.courses.map((course) => course.id));
     return p.items.every((item) => courses.has(item.course));
   });
+const save = z.strictObject({ version: z.number().int().nonnegative(), data });
+
 export async function GET(req: Request) {
   const access = await storageRequest(req, "GET", await owner());
   if (access instanceof Response) return access;
@@ -92,14 +94,12 @@ export async function PUT(req: Request) {
   const access = await storageRequest(req, "PUT", await owner());
   if (access instanceof Response) return access;
   const { user } = access;
-  const parsed = z
-    .strictObject({ version: z.number().int().nonnegative(), data })
-    .safeParse(access.body);
+  const parsed = save.safeParse(access.body);
   if (!parsed.success)
     return json({ error: "Check class names, titles, dates and times." }, 400);
   const { version, data: plan } = parsed.data;
   const body = JSON.stringify(plan);
-  if (new TextEncoder().encode(body).length > 1800000)
+  if (new TextEncoder().encode(body).length > storageByteLimit)
     return json(
       {
         error:

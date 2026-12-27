@@ -89,5 +89,15 @@ test("Production build keeps private configuration out of the browser", async (t
     assert.equal(res.headers.get("x-frame-options"), "DENY");
     const headers = await readFile("dist/_headers", "utf8");
     assert.ok(headers.includes("Content-Security-Policy: " + policy));
+    const vercel = JSON.parse(await readFile("vercel.json", "utf8"));
+    const deployed = vercel.headers.find(({ source }) => source === "/(.*)");
+    const expected = headers.trim().split(/\r?\n/).slice(1).map((line) => {
+      const separator = line.indexOf(": ");
+      const key = line.slice(0, separator).trim();
+      const value = line.slice(separator + 2);
+      assert.equal(res.headers.get(key), value, key);
+      return { key, value };
+    });
+    assert.deepEqual(deployed.headers, expected);
   });
 });

@@ -1,15 +1,27 @@
 import type { Planner } from "./model";
+import type { Sealed } from "./profile";
+
+// Planner contents and session requests must stay on the configured origin.
+function request(path: string, init?: RequestInit) {
+  return fetch(path, {
+    ...init,
+    mode: "same-origin",
+    redirect: "error",
+    cache: "no-store",
+  });
+}
+
 export async function getPlanner(): Promise<{
   data: Planner;
   version: number;
 }> {
-  const res = await fetch("/api/workspace", { cache: "no-store" });
+  const res = await request("/api/workspace");
   if (!res.ok)
     throw new Error("Couldn’t open the planner. Please refresh to try again.");
   return res.json();
 }
 export async function storePlanner(data: Planner, version: number) {
-  const res = await fetch("/api/workspace", {
+  const res = await request("/api/workspace", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ data, version }),
@@ -19,10 +31,9 @@ export async function storePlanner(data: Planner, version: number) {
     throw new Error(result.error || "Couldn’t save your work. Try again.");
   return result.version as number;
 }
-import type { Sealed } from "./profile";
 export const hosted = true;
 async function profileRequest(input: Record<string, unknown>) {
-  const res = await fetch("/api/profiles", {
+  const res = await request("/api/profiles", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -52,7 +63,7 @@ export async function deleteProfile(
   await profileRequest({ action: "delete", lookup, version, salt });
 }
 export async function eraseAll() {
-  const result = await fetch("/api/workspace", {
+  const result = await request("/api/workspace", {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ confirm: "erase-my-planners" }),

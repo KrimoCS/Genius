@@ -128,7 +128,7 @@
   margin-bottom: 0.65rem;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .shell:not(.paused) .practice > :is(form, .practiceStart, .practiceFeedback) {
+  .shell .practice > :is(form, .practiceStart, .practiceFeedback) {
     animation: reveal 0.28s var(--ease) backwards;
   }
 }

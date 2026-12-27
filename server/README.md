@@ -6,4 +6,10 @@ For an authenticated deployment, apply `initial.sql` and `profiles.sql` in order
 
 Both adapters deny access until `owner()` in `policy.ts` returns a stable ID from a verified server session. Never trust a browser-supplied user ID or role. Keep the API on the planner’s origin and preserve the request URL’s public origin at the host. Changes and profile reads require a matching `Origin` or `Sec-Fetch-Site: same-origin`. Conflicting headers, URL parameters and unexpected JSON fields are rejected.
 
-`npm test` checks the shared policy with synthetic requests from the storage client. Before enabling hosted storage, separately verify authentication, account isolation, version conflicts and deletion against an isolated D1 database with synthetic accounts.
+The hosted client requires direct, same-origin API responses and refuses redirects. Planner JSON and encoded profile contents each have a 1,800,000-byte limit. A request can use up to 4,096 additional bytes for metadata. The workspace deletion confirmation has a separate 1,024-byte limit.
+
+## Offline checks
+
+Run `npm test` on Node.js 24, or `node --experimental-strip-types --test tests/server-*.mjs` for storage only. Tests call the real handlers with fictional sessions and a D1 substitute built on in-memory SQLite. They apply both migrations to a fresh database per test and close it afterward. No host credentials or network access are needed.
+
+The suite checks request validation, size limits, simultaneous saves, owner isolation and deletion. SQLite serializes statements locally. Before enabling hosted storage, separately verify authentication, account isolation, version conflicts and deletion against an isolated D1 database with synthetic accounts.

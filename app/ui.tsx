@@ -20,8 +20,6 @@ import {
   X,
   LoaderCircle,
   CircleUserRound,
-  Pause,
-  Play,
   Square,
 } from "lucide-react";
 import type { Course } from "../lib/freethink/model";
@@ -109,8 +107,6 @@ export function Header({
   courses,
   open,
   choose,
-  paused,
-  toggle,
   logged,
   disabled,
 }: {
@@ -124,8 +120,6 @@ export function Header({
     anchor?: MenuAnchor,
   ) => void;
   choose: (id: string) => void;
-  paused: boolean;
-  toggle: () => void;
 }) {
   const [menu, setMenu] = useState(false),
     [classes, setClasses] = useState(false);
@@ -335,16 +329,6 @@ export function Header({
       >
         {menu ? <X /> : <Menu />}
       </button>
-      {page === "Home" && (
-        <button
-          className="motion"
-          aria-label={paused ? "Play background" : "Pause background"}
-          title={paused ? "Play background" : "Pause background"}
-          onClick={toggle}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-      )}
     </header>
   );
 }

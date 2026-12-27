@@ -110,11 +110,11 @@ export function usePointerLight() {
 }
 
 // Keep the moving plane separate from text, controls and their focus rings.
-export function Sky({ paused }: { paused: boolean }) {
+export function Sky() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const plane = ref.current;
-    if (!plane || paused) return;
+    if (!plane) return;
     const allow = matchMedia(
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
@@ -148,7 +148,7 @@ export function Sky({ paused }: { paused: boolean }) {
       allow.removeEventListener?.("change", reset);
       reset();
     };
-  }, [paused]);
+  }, []);
   return (
     <div aria-hidden="true" className="sky">
       <div ref={ref} className="horizon">

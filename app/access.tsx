@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { ShieldCheck, Pause, Play } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import {
   ACCESS_KEY,
   accessFor,
@@ -21,10 +21,8 @@ export function Access({
   const [mode, set] = useState<AccessMode | null>(null),
     [band, range] = useState<AgeBand>(""),
     [guardian, approve] = useState(false);
-  const [paused, pause] = useState(false),
-    [message, show] = useState("");
+  const [message, show] = useState("");
   useEffect(() => {
-    pause(matchMedia("(prefers-reduced-motion: reduce)").matches);
     try {
       const saved = sessionStorage.getItem(ACCESS_KEY);
       if (saved === "standard" || saved === "restricted" || saved === "blocked")
@@ -50,8 +48,8 @@ export function Access({
   if (mode === "standard" || mode === "restricted")
     return children(mode === "restricted");
   return (
-    <div className={"shell welcomeScreen " + (paused ? "paused" : "play")}>
-      <Sky paused={paused} />
+    <div className="shell welcomeScreen">
+      <Sky />
       <header>
         <span className="brand">
           <img src="/epiphany.svg" alt="" />
@@ -60,13 +58,6 @@ export function Access({
         <a className="nav" href="#help">
           Privacy &amp; help
         </a>
-        <button
-          className="motion"
-          aria-label={paused ? "Play background" : "Pause background"}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
       </header>
       <main className="welcome">
         <div className="center">

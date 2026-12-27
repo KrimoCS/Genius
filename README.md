@@ -17,9 +17,9 @@ The scanner uses US month-first dates and rule-based extraction, including Engli
 - **Classes** manages courses, colors and planning-outline preferences.
 - **Deadlines** includes a full timeline, assignment and exam filters, weekly readings, course dates and completed work. Dates marked “week only” or “TBA” stay distinct from exact deadlines.
 - **Drafts** prepares editable starters as material is saved and makes them available seven calendar days before each assignment. Edited drafts are preserved.
-- **Study** opens study guides, flashcards, source editing and a print view.
+- **Study** offers topic-based practice questions, study guides, flashcards, source editing and a print view.
 - **Apple Calendar** exports a one-time .ics file. You can select a course, add reminders and include weekly reading blocks.
-- The animated pink, purple, blue, white and black background can be paused. Motion also follows the device preference.
+- The gradient runs automatically. With reduced motion enabled, the colors fade in place.
 - See [server](server/README.md) for the optional authenticated storage components.
 
 ## Privacy and testing
@@ -32,6 +32,8 @@ Run `npm test` on Node.js 24. Tests use generated credentials, fictional identif
 
 ## Interface and sharing
 
-The deadline list labels work due today, tomorrow and on past days in the planner time zone. Date ranges, weekly items and unconfirmed dates retain their original labels. The progress bar counts completed dates across the selected classes. The Study deck tracks the current card. Motion respects the system preference, with a pause control on Home. Pointer movement only affects the background on devices with a fine pointer.
+The deadline list labels work due today, tomorrow and on past days in the planner time zone. Date ranges, weekly items and unconfirmed dates retain their original labels. The progress bar counts completed dates across the selected classes. The Study deck tracks the current card. Pointer movement only affects the background on devices with a fine pointer and full motion enabled.
+
+The Home walkthrough uses a fictional photography class. Try a practice question or download all three sample deadlines for Apple Calendar without changing your planner. The sample file has no reminders. The walkthrough pauses during practice and has a separate pause control.
 
 The share card contains only Freethink branding. Set `VITE_SITE_ORIGIN` to your public HTTPS origin at build time for absolute social preview URLs. Local builds use a relative asset. The card and the page must be accessible to any service that generates a link preview.

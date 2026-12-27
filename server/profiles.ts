@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { z } from "zod";
-import { json, owner, storageRequest } from "./policy";
+import { json, owner, storageByteLimit, storageRequest } from "./policy";
 
 export const dynamic = "force-dynamic";
 const lookup = z.string().regex(/^[0-9a-f]{64}$/);
@@ -14,7 +14,7 @@ const record = base.extend({
   sealed: z
     .string()
     .min(24)
-    .max(1800000)
+    .max(storageByteLimit)
     .regex(/^[a-zA-Z0-9+/]+={0,2}$/),
 });
 export async function POST(req: Request) {

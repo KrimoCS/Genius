@@ -373,8 +373,7 @@ export function Settings({
     )
       cleared();
   }
-  const [timezone, zone] = useState(plan.timezone),
-    [paused, pause] = useState(plan.paused);
+  const [timezone, zone] = useState(plan.timezone);
   const zones = Array.from(
     new Set([
       plan.timezone,
@@ -391,7 +390,7 @@ export function Settings({
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          if (await save({ ...plan, timezone, paused }, "Settings saved"))
+          if (await save({ ...plan, timezone }, "Settings saved"))
             close();
         }}
       >
@@ -410,14 +409,6 @@ export function Settings({
             Deadline times stay as entered. This time zone is used for draft
             release dates and calendar exports.
           </p>
-          <label className="line">
-            <input
-              type="checkbox"
-              checked={paused}
-              onChange={(e) => pause(e.target.checked)}
-            />
-            Pause background animation
-          </label>
           <hr />
           <h3>Planner data</h3>
           <small>

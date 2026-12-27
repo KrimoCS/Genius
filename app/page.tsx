@@ -97,9 +97,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
     [message, notify] = useState(""),
     [error, warn] = useState("");
   const [entry, change] = useState<Entry>(fresh),
-    [now, setNow] = useState(""),
-    [reduce, reduced] = useState(false),
-    [motion, moved] = useState(false);
+    [now, setNow] = useState("");
   const [profile, active] = useState<Profile | null>(null);
   const restore = useCallback(
     (mode: Mode) => change((cur) => (cur.text ? cur : { ...cur, mode })),
@@ -123,7 +121,6 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
     saving = useRef(false);
   useEffect(() => {
     let live = true;
-    reduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     getPlanner()
       .then(({ data, version: v }) => {
         if (live) {
@@ -215,11 +212,6 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
   const close = () => {
     if (!saving.current) open(null);
   };
-  const paused = plan.paused || (reduce && !motion);
-  function toggle() {
-    moved(true);
-    void save({ ...plan, paused: !paused });
-  }
   function add(study: boolean, c = selected, material?: Material) {
     open({
       type: "import",
@@ -304,14 +296,8 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
     </div>
   ) : null;
   return (
-    <div
-      className={
-        "shell " +
-        (!isHome ? "inner " : "") +
-        (paused ? "paused" : motion ? "play" : "")
-      }
-    >
-      {isHome && <Sky paused={paused} />}
+    <div className={isHome ? "shell" : "shell inner"}>
+      {isHome && <Sky />}
       <a
         className="skip"
         href="#planner"
@@ -330,8 +316,6 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
         courses={plan.courses}
         open={(type, anchor) => open({ type, anchor })}
         choose={(c) => go(c ? "Deadlines" : "Classes", c)}
-        paused={paused}
-        toggle={toggle}
       />
       {isHome ? (
         <Home
@@ -724,11 +708,6 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
           cleared={() => {
             change(fresh);
             go("Home");
-          }}
-          plan={{ ...plan, paused }}
-          save={async (p, m) => {
-            moved(true);
-            return save(p, m);
           }}
         />
       )}

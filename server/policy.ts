@@ -15,7 +15,9 @@ export const json = (data: unknown, status = 200) =>
 
 type Method = "GET" | "PUT" | "DELETE" | "POST";
 
-// The envelope includes up to 1,800,000 bytes of planner or profile data.
+export const storageByteLimit = 1_800_000;
+const envelopeByteLimit = storageByteLimit + 4096;
+
 async function readBody(req: Request, limit: number) {
   const tooLarge = () => json({ error: "Request too large." }, 413);
   const invalid = () => json({ error: "Invalid JSON request." }, 400);
@@ -43,6 +45,8 @@ async function readBody(req: Request, limit: number) {
       ? (body as Record<string, unknown>)
       : invalid();
   } catch {
+    // Invalid UTF-8 can stop decoding before the last chunk arrives.
+    await reader.cancel().catch(() => {});
     return invalid();
   } finally {
     reader.releaseLock();
@@ -97,7 +101,7 @@ export async function storageRequest(
   const jsonType = /^application\/json(?:\s*;\s*charset\s*=\s*(?:utf-8|"utf-8"))?$/i;
   if (!jsonType.test(type))
     return json({ error: "Expected a JSON request." }, 415);
-  const body = await readBody(req, method === "DELETE" ? 1024 : 1_804_096);
+  const body = await readBody(req, method === "DELETE" ? 1024 : envelopeByteLimit);
   if (body instanceof Response) return body;
   if (!validFields(method, body))
     return json({ error: "Invalid storage request." }, 400);

@@ -53,6 +53,9 @@ test("Storage accepts the existing client’s requests using only the host ident
   const received = [];
   t.mock.method(globalThis, "fetch", async (path, init) => {
     const req = new Request(origin + path, init);
+    assert.equal(req.mode, "same-origin");
+    assert.equal(req.redirect, "error");
+    assert.equal(req.cache, "no-store");
     req.headers.set("sec-fetch-site", "same-origin");
     req.headers.set("x-user-id", "client-claim");
     const result = await storageRequest(req, req.method, user);
@@ -120,4 +123,45 @@ test("Storage rejects malformed JSON and limits both declared and streamed sizes
   await reject(large, 413);
   assert.equal(large.bodyUsed, false);
   await reject(request("DELETE", { confirm: "é".repeat(520) }), 413);
+});
+
+function streamed(method, ...chunks) {
+  let cancelled = false;
+  const body = new ReadableStream({
+    pull(controller) {
+      if (chunks.length) controller.enqueue(chunks.shift());
+      else controller.close();
+    },
+    cancel() {
+      cancelled = true;
+    },
+  }, { highWaterMark: 0 });
+  return {
+    req: new Request(request(method), { body, duplex: "half" }),
+    get cancelled() { return cancelled; },
+  };
+}
+
+test("Storage decodes UTF-8 across chunks and releases incomplete uploads", async () => {
+  const course = { id: "a", name: "Café", color: "#6455d7", materials: [] };
+  const body = { ...put, data: { ...empty, courses: [course] } };
+  const bytes = Buffer.from(JSON.stringify(body));
+  const split = bytes.indexOf("é") + 1;
+  const valid = streamed("PUT", bytes.subarray(0, split), bytes.subarray(split));
+  assert.deepEqual(await storageRequest(valid.req, "PUT", user), { user, body });
+  assert.equal(valid.cancelled, false);
+  const invalid = streamed("PUT", Buffer.from([0xff]), bytes);
+  await reject(invalid.req, 400);
+  assert.equal(invalid.cancelled, true);
+  assert.equal(invalid.req.body.locked, false);
+});
+
+test("Deletion accepts 1,024 bytes and cancels the stream on the first extra byte", async () => {
+  const content = Buffer.from(JSON.stringify(erase).padEnd(1024));
+  const exact = streamed("DELETE", content);
+  assert.deepEqual(await storageRequest(exact.req, "DELETE", user), { user, body: erase });
+  const large = streamed("DELETE", content, Buffer.from(" "), Buffer.from(" "));
+  await reject(large.req, 413);
+  assert.equal(large.cancelled, true);
+  assert.equal(large.req.body.locked, false);
 });

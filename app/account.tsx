@@ -24,8 +24,7 @@ type Field = "username" | "password" | "confirm";
 
 function shake(input: HTMLInputElement) {
   const box = input.closest(".password") ?? input;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced && !input.closest(".shell.play")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // Keep the eye button with the password input. Never remount a focused field.
   box.animate?.(
     [0, -5, 4, -3, 2, -1, 0].map((x) => ({

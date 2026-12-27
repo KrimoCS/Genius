@@ -33,6 +33,7 @@ export type Planner = {
   courses: Course[];
   items: Deadline[];
   timezone: string;
+  // Retained for compatibility with saved planners. The background ignores it.
   paused: boolean;
 };
 export const empty: Planner = {
