@@ -73,7 +73,7 @@ export function newProfilePlanner(
 }
 export async function profileId(label: string) {
   if (!crypto.subtle)
-    throw new Error("Please open Freethink over HTTPS to access profiles.");
+    throw new Error("Please open Genius over HTTPS to access profiles.");
   return hex(
     new Uint8Array(
       await crypto.subtle.digest(

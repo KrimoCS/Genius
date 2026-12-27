@@ -94,7 +94,7 @@ export async function storageRequest(
     (origin !== null && origin !== url.origin) ||
     (method !== "GET" && !origin && !site)
   )
-    return json({ error: "Open Freethink to access your planner." }, 403);
+    return json({ error: "Open Genius to access your planner." }, 403);
   if (method === "GET") return { user, body: {} as Record<string, unknown> };
 
   const type = req.headers.get("content-type") ?? "";

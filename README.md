@@ -1,6 +1,6 @@
-# Freethink
+# Genius
 
-Freethink turns a class syllabus into a planner. Paste a schedule or import a PDF, Word document, PowerPoint file, image or text file. Review the dates, mark exams and assignments, and export a calendar file. Study guides pull concepts and practice questions from each class. Assignment prompts and class notes feed editable rough drafts that open a week before the due date.
+Genius turns a class syllabus into a planner. Paste a schedule or import a PDF, Word document, PowerPoint file, image or text file. Review the dates, mark exams and assignments, and export a calendar file. Study guides pull concepts and practice questions from each class. Assignment prompts and class notes feed editable rough drafts that open a week before the due date.
 
 ## Run this preview
 
@@ -34,6 +34,6 @@ Run `npm test` on Node.js 24. Tests use generated credentials, fictional identif
 
 The deadline list labels work due today, tomorrow and on past days in the planner time zone. Date ranges, weekly items and unconfirmed dates retain their original labels. The progress bar counts completed dates across the selected classes. The Study deck tracks the current card. Pointer movement only affects the background on devices with a fine pointer and full motion enabled.
 
-The Home walkthrough uses a fictional photography class. Try a practice question or download all three sample deadlines for Apple Calendar without changing your planner. The sample file has no reminders. The walkthrough pauses during practice and has a separate pause control.
+The Home walkthrough plays automatically while it’s in view. Choose any of the five steps to try a fictional photography class. Keyboard focus or working on a practice answer holds the preview until you move on. Reduced motion uses fades in place of sweeping transitions and card turns. The optional Apple Calendar file contains three sample events without reminders. The walkthrough leaves your planner untouched.
 
-The share card contains only Freethink branding. Set `VITE_SITE_ORIGIN` to your public HTTPS origin at build time for absolute social preview URLs. Local builds use a relative asset. The card and the page must be accessible to any service that generates a link preview.
+The share card contains only Genius branding. Set `VITE_SITE_ORIGIN` to your public HTTPS origin at build time for absolute social preview URLs. Local builds use a relative asset. The card and the page must be accessible to any service that generates a link preview.

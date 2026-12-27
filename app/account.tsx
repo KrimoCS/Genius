@@ -280,7 +280,7 @@ export function Account({
         <div className="fields signupFields">
           <p>
             {hosted
-              ? "Freethink profiles are private to your signed-in ChatGPT account."
+              ? "Genius profiles are private to your signed-in ChatGPT account."
               : "Profiles are saved only in this browser. Clearing site data removes them."}{" "}
             Refreshing closes your profile.
           </p>
@@ -363,7 +363,7 @@ export function Account({
                 />
               </div>
               <small>
-                Use a unique password. Freethink can’t reset it or verify your
+                Use a unique password. Genius can’t reset it or verify your
                 email or phone.
               </small>
               {!!plan.courses.length && (
@@ -423,7 +423,7 @@ export function Account({
                 : "Log in"}
           </button>
           <div className="alternate">
-            {signup ? "Already signed up?" : "New to Freethink?"}{" "}
+            {signup ? "Already signed up?" : "New to Genius?"}{" "}
             <button
               type="button"
               disabled={pending}

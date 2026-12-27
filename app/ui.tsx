@@ -181,10 +181,10 @@ export function Header({
       <button
         className="brand"
         onClick={() => nav("Home")}
-        aria-label="Freethink home"
+        aria-label="Genius home"
       >
         <img src="/epiphany.svg" alt="" />
-        Freethink
+        Genius
       </button>
       <div className={"links " + (menu ? "shown" : "")}>
         <nav aria-label="Main">
@@ -444,7 +444,7 @@ export function Home({
         <h1>
           {study ? (
             <>
-              Study with <em>Freethink</em>
+              Study with <em>Genius</em>
             </>
           ) : (
             <>
@@ -605,7 +605,7 @@ export function Home({
           <div className="fields">
             <p>
               Your browser may send audio to its speech service for
-              transcription. Freethink receives the text and does not store the
+              transcription. Genius receives the text and does not store the
               audio. Only dictate information you’re comfortable sharing with
               that service.
             </p>

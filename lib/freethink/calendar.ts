@@ -68,9 +68,9 @@ export function calendar(
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Freethink//Semester Planner//EN",
+    "PRODID:-//Genius//Semester Planner//EN",
     "CALSCALE:GREGORIAN",
-    "X-WR-CALNAME:Freethink",
+    "X-WR-CALNAME:Genius",
   ];
   const now = stamp(new Date());
   for (const item of items) {

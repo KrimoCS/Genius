@@ -102,7 +102,7 @@ export function Practice({ cards, add }: { cards: Card[]; add: () => void }) {
     return (
       <Blank
         title="Add a little more detail"
-        desc="Include a definition, a formula or a question with its answer so Freethink can quiz you on it."
+        desc="Include a definition, a formula or a question with its answer so Genius can quiz you on it."
         label="Add material"
         action={add}
       />

@@ -29,7 +29,7 @@ export function Access({
         set(saved);
       if (saved === "erased") {
         sessionStorage.removeItem(ACCESS_KEY);
-        show("Your Freethink data was deleted.");
+        show("Your Genius data was deleted.");
       }
     } catch {}
   }, []);
@@ -53,7 +53,7 @@ export function Access({
       <header>
         <span className="brand">
           <img src="/epiphany.svg" alt="" />
-          Freethink
+          Genius
         </span>
         <a className="nav" href="#help">
           Privacy &amp; help
@@ -78,7 +78,7 @@ export function Access({
               <>
                 <h2>Planner unavailable</h2>
                 <p>
-                  Freethink isn’t available for your age group. You can still
+                  Genius isn’t available for your age group. You can still
                   read our policies or ask a parent to help you{" "}
                   <a href="#help">remove saved data</a>.
                 </p>
@@ -129,7 +129,7 @@ export function Access({
                         required
                       />
                       I’m the parent or guardian and give permission for this
-                      teen to use Freethink.
+                      teen to use Genius.
                     </label>
                     <a href="#privacy">Read the Privacy Policy together</a>
                   </div>

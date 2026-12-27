@@ -7,12 +7,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { build, createServer, preview } from "vite";
 import { empty } from "../../lib/freethink/model.ts";
 
-test("Profile and study views render untrusted labels as text", async (t) => {
+async function componentServer(t) {
   const vite = await createServer({
     server: { middlewareMode: true, hmr: false, watch: null },
     optimizeDeps: { noDiscovery: true },
   });
   t.after(() => vite.close());
+  return vite;
+}
+
+test("Profile and study views render untrusted labels as text", async (t) => {
+  const vite = await componentServer(t);
   const { Account } = await vite.ssrLoadModule("/app/account.tsx");
   const { Guide } = await vite.ssrLoadModule("/app/guide.tsx");
   const label = "<mark>Sample</mark>";
@@ -25,6 +30,19 @@ test("Profile and study views render untrusted labels as text", async (t) => {
     assert.ok(html.includes("&lt;mark&gt;Sample&lt;/mark&gt;"));
     assert.ok(!html.includes(label));
   }
+});
+
+test("The automatic walkthrough offers all five steps without a play prompt", async (t) => {
+  const vite = await componentServer(t);
+  const { Demo } = await vite.ssrLoadModule("/app/demo.tsx");
+  const html = renderToStaticMarkup(createElement(Demo));
+  assert.ok(html.includes('aria-label="How Genius works"'));
+  assert.ok(html.includes(">Genius</span>"));
+  for (const step of ["Syllabus", "Deadlines", "Flashcards", "Study", "Apple Calendar"])
+    assert.ok(html.includes('aria-label="' + step + '"'), step);
+  assert.doesNotMatch(html, /aria-label="(?:play|pause|resume)\b/i);
+  // Controls inside inactive scenes must be unreachable during the opening.
+  assert.equal((html.match(/\sinert=""/g) ?? []).length, 5);
 });
 
 test("Production build keeps private configuration out of the browser", async (t) => {
@@ -74,6 +92,9 @@ test("Production build keeps private configuration out of the browser", async (t
     const res = await get("/");
     const policy = res.headers.get("content-security-policy");
     const html = await res.text();
+    assert.ok(html.includes("<title>Genius · Your semester, sorted</title>"));
+    assert.ok(html.includes('property="og:site_name" content="Genius"'));
+    assert.ok(html.includes('name="twitter:title" content="Genius · Your semester, sorted"'));
     const meta = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
     assert.ok(meta && meta.index < html.indexOf("<script"));
     assert.equal(policy, meta[1] + "; frame-ancestors 'none'");

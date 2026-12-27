@@ -29,6 +29,8 @@ test("The sample file contains every scanned deadline once, labeled as a sample 
   assert.equal(dates.length, schedule.length);
   assert.deepEqual(dates.map((d) => d.date), ["2027-09-08", "2027-09-15", "2027-09-22"]);
   const file = sampleCalendar().replaceAll("\r\n ", "");
+  assert.match(file, /^X-WR-CALNAME:Genius$/m);
+  assert.ok(file.includes("PRODID:-//Genius//Semester Planner//EN"));
   const events = file.split("BEGIN:VEVENT\r\n").slice(1);
   assert.equal(events.length, dates.length);
   assert.doesNotMatch(file, /VALARM|ATTENDEE|ORGANIZER/);
@@ -36,6 +38,8 @@ test("The sample file contains every scanned deadline once, labeled as a sample 
     assert.ok(schedule[i].endsWith(item.title));
     const event = events[i];
     assert.ok(event.includes("SUMMARY:" + item.title + " · " + course.name + " (sample)"));
+    // Renaming the app must not change the identity of existing calendar items.
+    assert.ok(event.includes("UID:" + item.id + "@freethink"));
     assert.ok(event.includes("DTSTART;VALUE=DATE:" + item.date.replaceAll("-", "")));
   }
 });

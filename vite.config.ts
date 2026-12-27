@@ -56,7 +56,7 @@ export default defineConfig(({ mode, command }) => {
     preview: { headers: production },
     plugins: [
       {
-        name: "freethink-site",
+        name: "genius-site",
         transformIndexHtml: {
           order: "pre",
           handler(html) {

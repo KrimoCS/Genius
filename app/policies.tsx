@@ -26,14 +26,14 @@ function Privacy() {
   return (
     <>
       <p>
-        Freethink is a free semester planner. You decide what to save. We don’t
+        Genius is a free semester planner. You decide what to save. We don’t
         sell your data, use it for advertising or train AI models on it.
       </p>
       <h3>For students and families</h3>
       <p>
         This planner is for ages 13 and up. It asks for an age range without a
         birth date. Students under 18 need a parent or guardian to review this
-        notice and give permission. This is a declaration. Freethink cannot
+        notice and give permission. This is a declaration. Genius cannot
         verify the adult’s identity. For teen sessions, optional preferences and
         dictation are off. If a child’s information was saved by mistake, use{" "}
         <a href="#help">Data &amp; help</a> to delete it or prepare a guardian
@@ -57,7 +57,7 @@ function Privacy() {
       {hosted ? (
         <p>
           This private site uses ChatGPT sign-in. The host supplies an account
-          identifier and may provide your account name and email. Freethink uses
+          identifier and may provide your account name and email. Genius uses
           the identifier to keep planners separate. Your original planner is
           saved in the site database and is readable by the site operator.
           OpenAI and its hosting infrastructure, including Cloudflare, process
@@ -69,7 +69,7 @@ function Privacy() {
           Planners and profiles stay in this browser’s local storage. Anyone
           with access to this browser can open the original planner. The server
           delivering this page may receive connection information such as an IP
-          address. Freethink does not send planner content to that server.
+          address. Genius does not send planner content to that server.
         </p>
       )}
       <p>
@@ -77,14 +77,14 @@ function Privacy() {
         you select into a lookup code, which can still be linked to you. It
         encrypts your profile and saves the code, encryption parameters,
         revision number and encrypted contents. These contents include the date
-        and versions of the terms and privacy notice you acknowledged. Freethink
+        and versions of the terms and privacy notice you acknowledged. Genius
         does not save your password or the original email or phone number as
         profile credentials.
       </p>
       <h3>Optional features</h3>
       <p>
         Dictation asks first. Your browser or speech provider may process audio
-        remotely. Freethink receives text and does not keep audio. You can stop
+        remotely. Genius receives text and does not keep audio. You can stop
         dictation or revoke microphone access in browser settings. Files you
         download and calendar events you import remain wherever you save them,
         even if you delete them here.
@@ -95,7 +95,7 @@ function Privacy() {
         request. We use session information to secure access and maintain your
         settings. Optional preferences and dictation require a separate choice.
         You can withdraw it in Cookie settings or the browser’s microphone
-        controls. Freethink sends no newsletters, marketing email or text
+        controls. Genius sends no newsletters, marketing email or text
         messages.
       </p>
       <p>
@@ -145,7 +145,7 @@ function Terms() {
   return (
     <>
       <p>
-        Freethink is a free study and planning tool. You can use the original
+        Genius is a free study and planning tool. You can use the original
         planner without creating a separate profile. You must be at least 13,
         meet the minimum age where you live and obtain any permission your local
         law requires. Users under 18 need parent or guardian permission. Read
@@ -155,20 +155,20 @@ function Terms() {
       <h3>Your classes and work</h3>
       <p>
         Use only material you have permission to use. You keep your rights to
-        your content and allow Freethink to process it to provide the features
+        your content and allow Genius to process it to provide the features
         you choose. Respect your school’s academic integrity rules. Check dates,
         summaries and draft starters against the originals. Your instructor’s
         directions take priority.
       </p>
       <p>
-        Freethink can miss or misread information. It does not submit
+        Genius can miss or misread information. It does not submit
         coursework, contact instructors or keep external calendars in sync. Keep
         your own copy of important work and verify calendar reminders.
       </p>
       <h3>Access and security</h3>
       <p>
         Use your own login details and a unique password. Email and phone serve
-        as identifiers. Freethink does not verify ownership or offer password
+        as identifiers. Genius does not verify ownership or offer password
         recovery. Logging out or refreshing closes the profile and returns to
         the original planner. Keep shared devices secure. Do not try to access
         another person’s data, upload harmful files or disrupt service.
@@ -177,7 +177,7 @@ function Terms() {
       <p>
         Study guides and rough drafts are rule-based starting points. You decide
         what to submit and remain responsible for citations and deadlines.
-        Freethink is independent of your school. Calendar and dictation services
+        Genius is independent of your school. Calendar and dictation services
         you choose are subject to their own terms.
       </p>
       <p>
@@ -205,13 +205,13 @@ function Refunds() {
   return (
     <>
       <p>
-        Freethink costs $0. All current features are free. There are no paid
+        Genius costs $0. All current features are free. There are no paid
         plans, trials, automatic renewals, processing fees or cancellation
-        charges. Freethink never asks for card or payment details.
+        charges. Genius never asks for card or payment details.
       </p>
       <h3>Refunds and cancellations</h3>
       <p>
-        Freethink takes no payments, so there is no Freethink transaction to
+        Genius takes no payments, so there is no Genius transaction to
         refund or subscription to cancel. You can delete your profile without a
         fee.
       </p>
@@ -234,14 +234,14 @@ function Cookies() {
   return (
     <>
       <p>
-        Freethink uses browser storage to remember your cookie choice and, only
-        with permission, your last input mode. There are no Freethink
+        Genius uses browser storage to remember your cookie choice and, only
+        with permission, your last input mode. There are no Genius
         advertising cookies, analytics pixels or cross-site trackers.
       </p>
       <h3>Essential storage</h3>
       <p>
         To enforce age protections, session storage holds only the selected
-        access level under <code>freethink.access.v1</code> in this tab. It does
+        access level for this tab. It does
         not contain a birth date. Closing the tab normally ends the session.
         Restoring the tab may restore the session.
       </p>
@@ -249,11 +249,11 @@ function Cookies() {
         {hosted
           ? "The hosting platform manages cookies for sign-in, session security and site access. Your browser controls those cookies. Blocking them may prevent access."
           : "The standalone planner uses local storage for the classes and profiles you save. Clearing site data will delete these local records."}{" "}
-        Freethink does not set its own HTTP cookies.
+        Genius does not set its own HTTP cookies.
       </p>
       <p>
-        When you choose an option, Freethink stores the choice and its
-        expiration in local storage under <code>freethink.privacy.v1</code>. It
+        When you choose an option, Genius stores the choice and its
+        expiration in this browser’s local storage. It
         expires after 180 days and is cleared on the next visit. Until you
         choose, optional storage stays off.
       </p>
@@ -297,7 +297,7 @@ function Help() {
   }
   return (
     <>
-      <h3>Freethink</h3>
+      <h3>Genius</h3>
       <p>
         {hosted
           ? "Private study planner."
@@ -321,7 +321,7 @@ function Help() {
         Delete profile.
       </p>
       <p>
-        Even if you forget a profile password, you can delete all Freethink
+        Even if you forget a profile password, you can delete all Genius
         records{" "}
         {hosted
           ? "for this signed-in ChatGPT account on this site"
@@ -353,7 +353,7 @@ function Help() {
         </>
       ) : (
         <button className="pill" onClick={() => set(true)}>
-          Delete all Freethink data
+          Delete all Genius data
         </button>
       )}
       {error && (
@@ -390,10 +390,10 @@ function Help() {
         className="pill"
         onClick={() =>
           saveFile(
-            "Freethink request — " +
+            "Genius request — " +
               request +
-              "\n\nPlease help me with the above request for my Freethink account. Let me know how to verify my request privately and confirm the outcome.\n\nDate sent ____________________\nPreferred reply channel ____________________",
-            "Freethink-request.txt",
+              "\n\nPlease help me with the above request for my Genius account. Let me know how to verify my request privately and confirm the outcome.\n\nDate sent ____________________\nPreferred reply channel ____________________",
+            "Genius-request.txt",
           )
         }
       >
@@ -425,7 +425,7 @@ function Credits() {
   return (
     <>
       <p>
-        The Freethink mark is a simplified drawing of a person having an idea.
+        The Genius mark is a simplified drawing of a person having an idea.
         The background and underline use locally created graphics. DM Sans and
         Caveat are bundled under the SIL Open Font License.
       </p>
@@ -530,7 +530,7 @@ export function Policies({
           <div className="cookieCopy">
             <strong>Cookies &amp; preferences</strong>
             <p>
-              Allow Freethink to remember your last input mode on this device?
+              Allow Genius to remember your last input mode on this device?
               No ads or analytics. <a href="#cookies">Cookie Policy</a>
             </p>
           </div>

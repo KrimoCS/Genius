@@ -69,7 +69,7 @@ const groups = [
   "Course",
   "Done",
 ];
-export default function Freethink() {
+export default function Genius() {
   usePointerLight();
   const page = plannerRoute(window.location);
   // Static hosts may serve index.html for unknown paths. Never open a planner there.
@@ -77,7 +77,7 @@ export default function Freethink() {
     return (
       <main>
         <h1>Page not found</h1>
-        <a href="/">Return to Freethink</a>
+        <a href="/">Return to Genius</a>
       </main>
     );
   return (
@@ -674,7 +674,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
             set(data);
             change({ ...fresh, mode: entry.mode });
             go("Home");
-            notify("Logged in to Freethink");
+            notify("Logged in to Genius");
           }}
           leave={leave}
           remove={async () => {

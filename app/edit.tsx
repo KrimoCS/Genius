@@ -448,7 +448,7 @@ export function Settings({
                 onClick={() =>
                   saveFile(
                     JSON.stringify(plan, null, 2),
-                    "Freethink-data.json",
+                    "Genius-data.json",
                     "application/json",
                   )
                 }
@@ -495,7 +495,7 @@ export function ExportCalendar({
     try {
       saveFile(
         calendar(plan, list, alarm, details),
-        "Freethink.ics",
+        "Genius.ics",
         "text/calendar",
       );
       savedFile(true);
@@ -510,7 +510,7 @@ export function ExportCalendar({
         <p>
           Download one calendar file, then open it in Apple Calendar to import
           your deadlines. This is a one-time copy. Later changes stay in
-          Freethink.
+          Genius.
         </p>
         {plan.items.length > 0 ? (
           <>
@@ -577,7 +577,7 @@ export function ExportCalendar({
             </small>
             {saved && (
               <p className="hint">
-                Open Freethink.ics, then choose your calendar and confirm the
+                Open Genius.ics, then choose your calendar and confirm the
                 import. Importing the file twice can create duplicates.
               </p>
             )}

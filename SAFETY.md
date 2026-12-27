@@ -1,4 +1,4 @@
-# Freethink privacy and accessibility review
+# Genius privacy and accessibility review
 
 Reviewed December 19, 2026. This describes the preview and the decisions still needed before a public international release. It is a technical review. It does not certify legal compliance.
 
@@ -25,7 +25,7 @@ Reviewed December 19, 2026. This describes the preview and the decisions still n
 | Children and teens | A neutral age range precedes planner access. Under 13 is blocked. Teen sessions require a guardian declaration and disable dictation and optional mode storage. This browser check does not verify age or parental authority. |
 | Email | No outbound email, SMS or campaigns. No mailing list to unsubscribe from. Introduce appropriate opt-in, unsubscribe and suppression handling before enabling marketing. |
 | Asset rights | Locally bundled DM Sans and Caveat include SIL Open Font License notices. Lucide, React, JSZip, PDF.js and Tesseract notices are bundled. The logo is based on the project sketch. See Data & help → Credits & licenses. |
-| Erasure | Download or clear one planner, remove one profile, or delete all Freethink data for the signed-in account. Standalone erasure applies to the current browser. A private request template is available. Downloading a template does not submit it. |
+| Erasure | Download or clear one planner, remove one profile, or delete all Genius data for the signed-in account. Standalone erasure applies to the current browser. A private request template is available. Downloading a template does not submit it. |
 
 ## Libraries and data flow
 
