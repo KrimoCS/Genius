@@ -19,7 +19,7 @@ The scanner uses US month-first dates and rule-based extraction, including Engli
 - **Drafts** prepares editable starters as material is saved and makes them available seven calendar days before each assignment. Edited drafts are preserved.
 - **Study** offers topic-based practice questions, study guides, flashcards, source editing and a print view.
 - **Apple Calendar** exports a one-time .ics file. You can select a course, add reminders and include weekly reading blocks.
-- The gradient runs automatically. With reduced motion enabled, the colors fade in place.
+- The homepage gradient flows automatically without pointer input. It moves gently with reduced motion enabled and stops rendering when it scrolls out of view.
 - See [server](server/README.md) for the optional authenticated storage components.
 
 ## Privacy and testing
@@ -32,8 +32,10 @@ Run `npm test` on Node.js 24. Tests use generated credentials, fictional identif
 
 ## Interface and sharing
 
-The deadline list labels work due today, tomorrow and on past days in the planner time zone. Date ranges, weekly items and unconfirmed dates retain their original labels. The progress bar counts completed dates across the selected classes. The Study deck tracks the current card. Pointer movement only affects the background on devices with a fine pointer and full motion enabled.
+The deadline list labels work due today, tomorrow and on past days in the planner time zone. Date ranges, weekly items and unconfirmed dates retain their original labels. The progress bar counts completed dates across the selected classes. The Study deck tracks the current card.
 
-The Home walkthrough plays automatically while it’s in view. Choose any of the five steps to try a fictional photography class. Keyboard focus or working on a practice answer holds the preview until you move on. Reduced motion uses fades in place of sweeping transitions and card turns. The optional Apple Calendar file contains three sample events without reminders. The walkthrough leaves your planner untouched.
+The Home walkthrough plays automatically while it’s in view. A cursor moves between the five steps and zooms in on each action. In Study it tries “Lens opening” for a question on contrast, then explains the difference between aperture and contrast. Choose any step to try the photography example yourself. Keyboard focus or editing an answer holds the preview. Reduced motion uses shorter cursor paths and a gentler zoom.
+
+The calendar preview highlights three dates. Only the download button creates a sample calendar file, with no reminders or invitations. The walkthrough leaves your planner untouched.
 
 The share card contains only Genius branding. Set `VITE_SITE_ORIGIN` to your public HTTPS origin at build time for absolute social preview URLs. Local builds use a relative asset. The card and the page must be accessible to any service that generates a link preview.

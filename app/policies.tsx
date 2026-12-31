@@ -310,7 +310,7 @@ function Help() {
       <p>
         Use Tab and Shift + Tab to move through controls. Press Escape to close
         dialogs. With reduced motion enabled on your device, the background
-        colors fade in place. You can paste text instead of uploading a file
+        moves more gently. You can paste text instead of uploading a file
         or using a microphone. To report a barrier, choose Accessibility
         assistance below.
       </p>

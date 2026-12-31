@@ -40,6 +40,12 @@ test("The automatic walkthrough offers all five steps without a play prompt", as
   assert.ok(html.includes(">Genius</span>"));
   for (const step of ["Syllabus", "Deadlines", "Flashcards", "Study", "Apple Calendar"])
     assert.ok(html.includes('aria-label="' + step + '"'), step);
+  for (const target of ["scan", "tick", "flip", "topic", "answer", "check", "calendar"]) {
+    assert.equal(html.split(`data-aim="${target}"`).length - 1, 1, target);
+  }
+  const calendar = html.match(/<button[^>]*data-aim="calendar"[^>]*>.*?<\/button>/s)?.[0];
+  assert.ok(calendar?.includes("Preview dates"));
+  assert.ok(html.includes("Download sample .ics"));
   assert.doesNotMatch(html, /aria-label="(?:play|pause|resume)\b/i);
   // Controls inside inactive scenes must be unreachable during the opening.
   assert.equal((html.match(/\sinert=""/g) ?? []).length, 5);

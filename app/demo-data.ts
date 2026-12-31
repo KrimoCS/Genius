@@ -1,6 +1,6 @@
 import { calendar } from "../lib/freethink/calendar";
 import type { Course, Deadline } from "../lib/freethink/model";
-import { questionsFor } from "../lib/freethink/practice";
+import { exactMatch, focusQuestions, questionsFor, type Question } from "../lib/freethink/practice";
 import { scan } from "../lib/freethink/scan";
 import { makeGuide } from "../lib/freethink/study";
 
@@ -25,6 +25,32 @@ export const course: Course = {
 };
 export const { cards } = makeGuide(course.materials);
 export const questions = questionsFor(cards);
+export const firstQuestion = questions.find((q) => q.prompt !== cards[0].q) ?? questions[0];
+export const [practiceQuestion] = focusQuestions(questions, ["Contrast"], 1);
+export const sampleAnswer = "Lens opening";
+
+// Only flag a specific mix-up we can identify in these notes. A paraphrase
+// that differs from the card's wording is still up to the student to assess.
+export function reviewAnswer(question: Question, value: string) {
+  const matches = (q: Question) =>
+    exactMatch(value, q.answer) || (q.topic === "Aperture" && exactMatch(value, sampleAnswer));
+  if (matches(question)) {
+    return { kind: "correct", title: "That matches your notes.", text: question.answer };
+  }
+  const other = questions.find(matches);
+  if (other) {
+    return {
+      kind: "incorrect",
+      title: `Incorrect. That’s ${other.topic.toLowerCase()}.`,
+      text: `${question.topic} is ${question.answer[0].toLowerCase()}${question.answer.slice(1)}`,
+    };
+  }
+  return {
+    kind: "compare",
+    title: value.trim() ? "Compare with your notes." : "Your notes say",
+    text: question.answer,
+  };
+}
 export const schedule = [
   "Sep 8 — Aperture worksheet",
   "Sep 15 — Portrait project",

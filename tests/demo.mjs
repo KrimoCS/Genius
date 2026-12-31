@@ -10,7 +10,8 @@ const hooks = registerHooks({
     return next(context.parentURL === source.href && name.startsWith("../lib/") ? name + ".ts" : name);
   },
 });
-const { cards, course, dates, questions, sampleCalendar, schedule } =
+const { cards, course, dates, firstQuestion, practiceQuestion, questions, reviewAnswer,
+  sampleAnswer, sampleCalendar, schedule } =
   await import(source.href).finally(() => hooks.deregister());
 
 test("Each walkthrough topic has its own practice question from the flashcard material", () => {
@@ -22,6 +23,30 @@ test("Each walkthrough topic has its own practice question from the flashcard ma
     const notes = course.materials.find((m) => m.title === question.from);
     assert.ok(notes.text.includes(question.answer));
     assert.ok(exactMatch(question.answer.toLowerCase(), question.answer));
+  }
+});
+
+test("The Study walkthrough changes topic and explains its intentional mix-up from the notes", () => {
+  assert.notEqual(firstQuestion.prompt, cards[0].q);
+  assert.notEqual(practiceQuestion.topic, firstQuestion.topic);
+  assert.equal(practiceQuestion.topic, "Contrast");
+  assert.equal(exactMatch(sampleAnswer, practiceQuestion.answer), false);
+  const result = reviewAnswer(practiceQuestion, sampleAnswer);
+  assert.equal(result.kind, "incorrect");
+  assert.match(result.title, /incorrect.*aperture/i);
+  assert.match(result.text, /contrast.*light and dark/i);
+  const aperture = questions.find((q) => q.topic === "Aperture");
+  assert.match(aperture.answer, /opening in a lens/i);
+  assert.equal(reviewAnswer(aperture, sampleAnswer).kind, "correct");
+});
+
+test("Sample practice checks actual notes and leaves unknown paraphrases open to comparison", () => {
+  for (const q of questions) {
+    assert.equal(reviewAnswer(q, q.answer).kind, "correct");
+    assert.equal(reviewAnswer(q, "").text, q.answer);
+    assert.equal(reviewAnswer(q, "An answer in my own words").kind, "compare");
+    const other = questions.find((other) => other.topic !== q.topic);
+    assert.equal(reviewAnswer(q, other.answer).kind, "incorrect");
   }
 });
 

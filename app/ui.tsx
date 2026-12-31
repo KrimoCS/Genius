@@ -332,7 +332,7 @@ export function Header({
     </header>
   );
 }
-export { Sky } from "./atmosphere";
+export { SkyFlow as Sky } from "./sky-flow";
 export function Home({
   start,
   entry,

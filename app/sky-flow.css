@@ -1,0 +1,44 @@
+.geniusFlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 52% at 3% 5%, #366024, transparent),
+    radial-gradient(ellipse 58% 63% at 96% 0%, #ca9bc9, transparent),
+    radial-gradient(ellipse 77% 70% at 0% 53%, #59aae2, transparent),
+    linear-gradient(122deg, #847637, #e0d4e8 46%, #ed9ccd 68%, #69a356);
+}
+.geniusFlow canvas {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  filter: blur(clamp(2px, .33vw, 7px));
+}
+/* A stationary pool of light keeps the type clear as the colors move. */
+.geniusFlow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 22% at 50% 21%, #fffafaac 4%, transparent),
+    radial-gradient(ellipse 15rem 6rem at 6rem 2.4rem, #fffafc93 18%, transparent),
+    linear-gradient(transparent, #fffafc73 2.4rem, transparent 6rem);
+}
+.shell:has(.demo) .geniusFlow {
+  max-height: max(52rem, 100svh);
+  mask-image: linear-gradient(black 80%, transparent);
+}
+@media (max-width: 760px) {
+  .geniusFlow::after {
+    background:
+      radial-gradient(ellipse 64% 18% at 50% 19%, #fffafbbd, transparent),
+      radial-gradient(ellipse 10rem 4.5rem at 3.5rem 2rem, #fffafcb3 18%, transparent),
+      linear-gradient(170deg, transparent 2%, #fffafc35 7rem, transparent 16rem);
+  }
+}
+@media print {
+  .geniusFlow { display: none; }
+}
