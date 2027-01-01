@@ -25,6 +25,8 @@ import {
 } from "./edit";
 import { Guide } from "./guide";
 import { SamplePractice } from "./practice";
+import { SampleStudy } from "./tutor";
+import { recordSkill } from "../lib/freethink/tutor";
 import {
   type Planner,
   type Deadline,
@@ -380,9 +382,10 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
           ) : study && !plan.courses.length ? (
             <>
               <p className="lead">
-                Add notes or slides to practice with your own material, or try a sample round below.
+                Add your notes for a guided lesson, or try a sample below.
               </p>
-              <SamplePractice add={() => add(true, "")} />
+              <SampleStudy add={() => add(true, "")}
+                practice={(material) => <SamplePractice key={material.id} material={material} add={() => add(true, "")} />} />
             </>
           ) : !plan.courses.length ? (
             <Blank
@@ -453,8 +456,9 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
             </>
           ) : study && current ? (
             <Guide
-              key={current.id}
+              key={JSON.stringify([profile?.lookup, current.id])}
               course={current}
+              saveSkill={(source, skill) => save(recordSkill(plan, current.id, source, skill))}
               items={list}
               add={() => add(true, current.id)}
               edit={(m) => add(true, current.id, m)}

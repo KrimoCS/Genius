@@ -2,64 +2,33 @@
   flex-direction: column;
   gap: clamp(2.35rem, 5.5svh, 4rem);
   padding-block: clamp(2.5rem, 6svh, 7rem) 2.75rem;
+  /* Let the papers, shadows and cursor travel past the layout columns. */
+  overflow-x: clip;
 }
 @media (max-width: 925px) {
   .shell:has(.demo) header > :is(.mobile, a.nav) { margin-left: auto; }
 }
 
-/* The same stage stays in place for the entire loop, including the quiz. */
+/* Only the example itself has a surface. The page sky continues behind it. */
 .demo {
   --violet: #6643cc;
-  --paper-shadow: 0 20px 38px -19px #5234a041, 0 3px 8px -3px #492d9221;
+  --paper-shadow: 0 22px 42px -20px #31244547, 0 4px 12px -6px #3a235a26;
   --arrive: cubic-bezier(.2,.8,.22,1);
-  --haze: #cbb6ff;
   position: relative;
-  width: min(100%, 59rem);
+  width: min(100%, 62rem);
   display: flex;
   flex-direction: column;
-  border: 1px solid #fffffff5;
-  border-radius: 1.8rem;
-  overflow: clip;
   text-align: left;
-  box-shadow: 0 22px 70px -30px #3c1d723d, 0 2px 6px #55338109;
-  background: #ffffffda;
   container: reel / inline-size;
 }
-.demo[data-chapter="1"] { --haze: #a9e2fa; }
-.demo[data-chapter="2"] { --haze: #ffcaeb; }
-.demo[data-chapter="4"] { --haze: #b9ceff; }
+/* Reserve the same space for each step so the controls stay still. */
 .demoStage {
   order: -1;
   position: relative;
   isolation: isolate;
-  /* Focus may scroll the page, but never pan the artwork inside this frame. */
-  overflow: clip;
   display: grid;
   min-height: 23.8rem;
   grid-template-columns: minmax(0, 1fr);
-  background: linear-gradient(130deg, #fcfaff, #efedff 62%, #e6efff);
-}
-.demoStage::before, .demoStage::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-}
-.demoStage::before {
-  inset: -25%;
-  background-color: var(--haze);
-  transition: background-color 1.25s;
-  mask-image: radial-gradient(ellipse 39% 33% at 67% 68%, #000c, transparent),
-    radial-gradient(ellipse 22% 35% at 11% 5%, #0007, transparent);
-  animation: reelLight 12s ease-in-out infinite alternate;
-}
-.demoStage::after {
-  inset: 0;
-  background-image: radial-gradient(circle, #7163a868 .85px, transparent 1px);
-  background-size: 7px 7px;
-  mask-image: radial-gradient(ellipse 36% 78% at 3% -10%, black, transparent),
-    radial-gradient(ellipse 40% 62% at 12% 112%, #000b, transparent),
-    radial-gradient(ellipse 32% 86% at 103% 40%, black, transparent);
 }
 .demoScene {
   grid-area: 1/1;
@@ -78,7 +47,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  filter: blur(5px);
+  filter: blur(3px);
   transform: scale(1.068);
   transition: opacity .24s ease, transform .38s ease, filter .25s, visibility 0s .37s;
 }
@@ -90,14 +59,14 @@
     --push: .95rem;
   }
   .demoScene[data-reverse="true"] .demoArt { grid-column: 1; grid-row: 1; }
-  .demoScene[data-reverse="true"] .demoTitle { justify-self: center; }
+  .demoTitle { justify-self: center; }
 }
 .demoScene[inert] *, .demoScene[inert] *::before, .demoScene[inert] *::after {
   animation: none !important;
 }
 .demoTitle {
-  font-size: clamp(1.9rem, 4.72cqw, 2.95rem);
-  letter-spacing: -.038em;
+  font-size: clamp(1.9rem, 4.9cqw, 3.1rem);
+  letter-spacing: -.045em;
   word-spacing: .035em;
   line-height: 1.08;
   font-weight: 590;
@@ -114,7 +83,7 @@
   color: var(--violet);
   font-style: normal;
   padding-right: .06em;
-  background: linear-gradient(105deg, #5540cf, #8e4ccd 62%, #b94c9a);
+  background: linear-gradient(105deg, #432caa, #6b329f 62%, #913074);
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation-delay: .26s;
@@ -167,14 +136,13 @@
 }
 .demo small { font-size: .81rem; line-height: 1.36; }
 
-/* Interactive chapter rail, with no transport controls. */
+/* The active step is indicated by its ink and a timed underline. */
 .demoSteps {
   display: flex;
   align-items: stretch;
   justify-content: center;
   gap: clamp(.35rem, 2.4cqw, 1.8rem);
   padding: .38rem .8rem;
-  border-top: 1px solid white;
 }
 .demoSteps button {
   min-height: 2.85rem;
@@ -182,13 +150,12 @@
   position: relative;
   font-size: .91rem;
   font-weight: 560;
-  color: #5e5b70;
+  color: #4e485e;
   border-radius: .83rem;
   --hover-scale: 1.025;
 }
 .demoSteps button[aria-pressed="true"] {
-  color: #5430a5;
-  background-color: #f1ecff;
+  color: var(--focus);
 }
 .demoSteps svg, .demoFlip svg, .demoFace small svg, .demoScan > svg {
   width: 1.05rem;
@@ -203,7 +170,7 @@
 }
 .demoLine {
   position: absolute;
-  inset: auto 12% .18rem;
+  inset: auto 10% .12rem;
   height: 2px;
 }
 .demoLine i, .demoTrack div {
@@ -346,10 +313,11 @@
 .demoDocument[data-scanned="true"] .demoPaper::after {
   content: "";
   position: absolute;
-  inset: 0 -.58rem auto;
-  height: 2px;
-  background: linear-gradient(90deg,transparent,#a281f1 20%,#7254db 70%,transparent);
-  box-shadow: 0 -5px 14px 3px #905bdc42;
+  pointer-events: none;
+  inset: -1rem -.58rem 1rem;
+  background:
+    linear-gradient(90deg,transparent,#a281f1 20%,#7254db 70%,transparent) 0 1rem / 100% 2px no-repeat,
+    radial-gradient(ellipse, #905bdc42, transparent 72%) center top / 100% 1.7rem no-repeat;
   animation: reelScan 1.05s ease-in-out both;
 }
 .demoList {
@@ -419,15 +387,18 @@ button.demoTask {
   animation: reelInk .48s var(--arrive) backwards;
 }
 
-/* The two faces use the same physical card and stay readable during a flip. */
+/* Keep the button flat. A native button can flatten a nested 3D scene and
+   hide both sides when the button itself is turned away from the viewer. */
 .demoDeck {
   position: relative;
-  perspective: 68rem;
+  isolation: isolate;
   margin: 0 3%;
 }
 .demoDeck::before, .demoDeck::after {
   content: "";
   position: absolute;
+  z-index: -1;
+  pointer-events: none;
   inset: 0 3%;
   background: #d4c7fb;
   border: 1px solid #fffa;
@@ -441,20 +412,19 @@ button.demoTask {
   animation-delay: .37s;
 }
 .demo button.demoCard {
+  appearance: none;
   padding: 0;
   background: transparent;
   width: 100%;
   min-height: 13.5rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   z-index: 1;
   border-radius: 1.2rem;
-  transform-style: preserve-3d;
-  rotate: y 0deg;
-  transition: rotate .77s cubic-bezier(.45,.04,.14,1), transform .3s var(--ease);
+  transition: transform .3s var(--ease);
   --hover-scale: 1.015;
 }
-.demo button.demoCard[data-back="true"] { rotate: y 180deg; }
 .demoFace {
   grid-area: 1/1;
   width: 100%;
@@ -464,11 +434,17 @@ button.demoTask {
   justify-items: center;
   align-items: center;
   white-space: normal;
+  transform: perspective(68rem) rotateY(0deg);
+  transition: transform .77s cubic-bezier(.45,.04,.14,1);
   backface-visibility: hidden;
   background: #fff;
   gap: .7rem;
 }
-.demoFace + .demoFace { transform: rotateY(180deg); background: #fcfaff; }
+.demoFace + .demoFace { --away: -180deg; background: #fcfaff; }
+.demoFace[aria-hidden="true"] {
+  pointer-events: none;
+  transform: perspective(68rem) rotateY(var(--away, 180deg));
+}
 .demoFace strong {
   line-height: 1.22;
   font-weight: 610;
@@ -656,12 +632,12 @@ button.demoTask {
   height: 2.02rem;
   z-index: 2;
   color: white;
-  filter: drop-shadow(0 3px 3px #3b177544);
   transform-origin: 0 0;
   will-change: transform, opacity;
 }
 .demoPointer svg {
   display: block;
+  filter: drop-shadow(0 3px 3px #3b177544);
   translate: -14% -14%;
   width: 100%;
   height: 100%;
@@ -688,20 +664,15 @@ button.demoTask {
 .demo[data-running="false"] .demoPointer i,
 .demo[data-offscreen="true"] .demoStage *,
 .demo[data-offscreen="true"] .demoStage *::before,
-.demo[data-offscreen="true"] .demoStage *::after,
-.demo[data-offscreen="true"] .demoStage::before { animation-play-state: paused; }
+.demo[data-offscreen="true"] .demoStage *::after { animation-play-state: paused; }
 
 @keyframes reelTime {
   from { transform: scaleX(var(--start)); }
   to { transform: scaleX(var(--finish)); }
 }
-@keyframes reelLight {
-  from { transform: translate(-3%, -4%) scale(.94); }
-  to { transform: translate(4%, 6%) scale(1.17); }
-}
 @keyframes reelWords {
-  from { opacity: 0; filter: blur(8px); transform: translateY(.48em) scale(.94); }
-  to { opacity: 1; filter: blur(0); transform: none; }
+  from { opacity: 0; transform: translateY(.48em) scale(.94); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes reelFocus {
   from { opacity: 0; transform: scale(.78); }
@@ -722,9 +693,9 @@ button.demoTask {
 @keyframes reelInk { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes reelScan {
   0%, 100% { opacity: 0; }
-  0% { top: 0; }
+  0% { transform: translateY(0); }
   18%, 76% { opacity: 1; }
-  100% { top: 100%; }
+  100% { transform: translateY(100%); }
 }
 @keyframes reelFan { from { transform: none; } }
 @keyframes reelDate {
@@ -825,12 +796,10 @@ button.demoTask {
 }
 @media (max-width: 660px) {
   .welcome:has(.demo) { gap: 2rem; padding-block: 2rem; }
-  .demo { border-radius: 1.4rem; }
 }
 
 /* Keep the sequence and action cues without long sweeps or 3D turns. */
 @media (prefers-reduced-motion: reduce) {
-  .demoStage::before { animation: none; }
   .demo .demoScene:not(.demoOpening) { --push: 0rem; }
   .demo .demoArt {
     --magnify: 1.045;
@@ -853,8 +822,10 @@ button.demoTask {
   }
   .demoDeck::after, .demoDeck::before { animation: none; }
   .demoReview { transition: grid-template-rows .26s ease, opacity .22s ease !important; }
-  .demo button.demoCard[data-back="true"], .demoFace + .demoFace { rotate: none; transform: none; }
-  .demoFace { transition: opacity .38s ease !important; }
+  .demoFace, .demoFace[aria-hidden="true"] {
+    transform: none;
+    transition: opacity .38s ease !important;
+  }
   .demoFace[aria-hidden="true"] { opacity: 0; }
   .demoCalendar[data-highlight="true"] :is(.demoMonth [data-event="true"], .demoAgenda time) {
     animation: reelDissolve .38s ease calc(var(--order) * .18s) backwards;

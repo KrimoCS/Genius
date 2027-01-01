@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { empty, addDays } from "../lib/freethink/model.ts";
 import {
   checkSignup,
-  accessFor,
+  ACCESS_KEY,
+  sessionRestriction,
   chooseStorage,
   readChoice,
   saveMode,
@@ -32,12 +33,15 @@ test("Eight characters are sufficient and both separate acknowledgements are req
   ])
     assert.throws(() => checkSignup(credential, credential, ...pair), /terms/);
 });
-test("Age screen fails closed and applies restrictions to teen sessions", () => {
-  assert.equal(accessFor("", true), null);
-  assert.equal(accessFor("child", true), "blocked");
-  assert.equal(accessFor("teen", false), null);
-  assert.equal(accessFor("teen", true), "restricted");
-  assert.equal(accessFor("adult", false), "standard");
+test("Fresh visits need no age selection and existing restrictions are preserved", () => {
+  function session(value) {
+    return { getItem(key) { assert.equal(key, ACCESS_KEY); return value; } };
+  }
+  for (const value of [null, "standard", "erased"])
+    assert.equal(sessionRestriction(session(value)), null);
+  for (const level of ["restricted", "blocked"])
+    assert.equal(sessionRestriction(session(level)), level);
+  assert.equal(sessionRestriction({ getItem() { throw Error("Storage unavailable"); } }), "restricted");
 });
 test("No optional preferences before permission or after withdrawal or expiration", () => {
   const memory = new Map();

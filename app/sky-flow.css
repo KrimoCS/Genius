@@ -28,8 +28,10 @@
     linear-gradient(transparent, #fffafc73 2.4rem, transparent 6rem);
 }
 .shell:has(.demo) .geniusFlow {
-  max-height: max(52rem, 100svh);
-  mask-image: linear-gradient(black 80%, transparent);
+  /* Keep the color behind the upload area, then fade it through the
+     floating examples and into the page before the step labels. */
+  max-height: max(59rem, 100svh);
+  mask-image: linear-gradient(black 43%, #000c 55%, #0005 76%, transparent 96%);
 }
 @media (max-width: 760px) {
   .geniusFlow::after {

@@ -5,6 +5,7 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "noEmit": true,
     "skipLibCheck": true,
     "lib": [
@@ -14,6 +15,7 @@
     ]
   },
   "include": [
+    "app/*.ts",
     "app/*.tsx",
     "lib/freethink/*.ts",
     "src.tsx"

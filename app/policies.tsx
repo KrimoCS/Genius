@@ -12,6 +12,7 @@ import {
   type Choice,
   type Mode,
 } from "../lib/freethink/consent";
+const erasedKey = "genius.erased";
 const policies = {
   privacy: "Privacy Policy",
   terms: "Terms of Service",
@@ -31,18 +32,20 @@ function Privacy() {
       </p>
       <h3>For students and families</h3>
       <p>
-        This planner is for ages 13 and up. It asks for an age range without a
-        birth date. Students under 18 need a parent or guardian to review this
-        notice and give permission. This is a declaration. Genius cannot
-        verify the adult’s identity. For teen sessions, optional preferences and
-        dictation are off. If a child’s information was saved by mistake, use{" "}
+        Genius is for ages 13 and up. If you’re under 18, ask a parent or
+        guardian to review this notice and give permission before you use the
+        planner. Genius doesn’t ask for your age or birth date. Dictation and
+        saving input preferences are optional. If a child’s information was
+        saved by mistake, use{" "}
         <a href="#help">Data &amp; help</a> to delete it or prepare a guardian
         request.
       </p>
       <h3>What we use</h3>
       <p>
         Your classes, deadlines, instructions, study materials, drafts,
-        completion status and time zone make up your planner.
+        completion status, study levels, review times and time zone make up your planner.
+        Tutor replies stay in memory and aren’t saved. Follow-up questions
+        can use your browser’s on-device AI. Genius sends no replies to an AI service.
         File reading, text recognition, guide creation and draft preparation run
         in your browser. Original files stay on your device.
       </p>
@@ -240,10 +243,9 @@ function Cookies() {
       </p>
       <h3>Essential storage</h3>
       <p>
-        To enforce age protections, session storage holds only the selected
-        access level for this tab. It does
-        not contain a birth date. Closing the tab normally ends the session.
-        Restoring the tab may restore the session.
+        Genius uses session storage to confirm when you delete your data.
+        If this tab already had access restrictions, they stay in effect
+        for the rest of the session.
       </p>
       <p>
         {hosted
@@ -287,7 +289,7 @@ function Help() {
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
       try {
-        sessionStorage.setItem(ACCESS_KEY, "erased");
+        sessionStorage.setItem(erasedKey, "1");
       } catch {}
       window.location.replace(location.pathname);
     } catch (e) {
@@ -464,6 +466,16 @@ export function Policies({
   const [section, show] = useState<Section | null>(null),
     [choice, set] = useState<Choice | null | undefined>();
   useEffect(() => {
+    try {
+      // Older versions stored deletion feedback in the access flag.
+      const key = sessionStorage.getItem(ACCESS_KEY) === "erased" ? ACCESS_KEY : erasedKey;
+      if (sessionStorage.getItem(key)) {
+        sessionStorage.removeItem(key);
+        notify("Your Genius data was deleted.");
+      }
+    } catch {}
+  }, [notify]);
+  useEffect(() => {
     function hash() {
       const key = window.location.hash.slice(1);
       show(Object.hasOwn(policies, key) ? (key as Section) : null);
@@ -551,8 +563,8 @@ export function Policies({
               restricted ? (
                 <>
                   <p>
-                    Optional settings are off during age checks and teen
-                    sessions. Essential storage is used for access and security.
+                    Optional preferences are off for this tab. Essential
+                    storage is used for access and security.
                   </p>
                   <button className="pill" onClick={() => choose(false)}>
                     Use essential storage only
@@ -579,7 +591,10 @@ export function Policies({
               )
             ) : (
               <>
-                <small>Effective December 19, 2026</small>
+                <small>
+                  Effective {section === "privacy" || section === "cookies"
+                    ? "December 31, 2026" : "December 19, 2026"}
+                </small>
                 {section === "privacy" ? (
                   <Privacy />
                 ) : section === "terms" ? (

@@ -1,9 +1,11 @@
 export type Kind = "Assignment" | "Exam" | "Quiz" | "Reading" | "Course";
+export type Skill = { topic: string; level: number; reviewed: number };
 export type Material = {
   id: string;
   title: string;
   text: string;
   syllabus: boolean;
+  skills?: Skill[];
 };
 export type Course = {
   id: string;

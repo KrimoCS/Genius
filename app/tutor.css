@@ -1,0 +1,279 @@
+.sampleTools label,
+.tutorIdentity,
+.tutorBar,
+.tutorTopic,
+.tutorActions,
+.skillMap h3,
+.skillScore {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.sampleTools label {
+  flex-wrap: wrap;
+  font-size: .875rem;
+  color: var(--muted);
+  max-width: 100%;
+}
+.sampleTools label select.compact {
+  max-width: 100%;
+  color: #211e2b;
+}
+.tutor {
+  --purple: #5734af;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 34%);
+  gap: clamp(1.35rem, 4vw, 3.8rem);
+  align-items: start;
+  margin: 1.65rem 0 .35rem;
+  overflow-wrap: anywhere;
+}
+.tutorMain {
+  padding: .6rem 0 .35rem clamp(0rem, 1vw, 1rem);
+  min-width: 0;
+}
+.tutorBar, .tutorActions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tutorIdentity {
+  font-weight: 650;
+  letter-spacing: -.025em;
+  color: #3f2c65;
+}
+.tutorIdentity > span {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  color: #43267d;
+  background: linear-gradient(135deg, #cfe7f6, #e1d6fa 57%, #f6d7e8);
+}
+.tutorStatus:not(:empty) {
+  margin-top: .85rem;
+  color: #21634c;
+  font-size: .89rem;
+  font-weight: 580;
+}
+.tutorTopic {
+  margin: 1.5rem 0 .65rem;
+  font-size: .9rem;
+  color: var(--purple);
+  flex-wrap: wrap;
+}
+.tutorTopic > span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tutorTopic strong { font-weight: 630; }
+.tutorQuestion {
+  font-size: clamp(1.35rem, 2.6vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+  white-space: pre-wrap;
+  scroll-margin: 6rem;
+}
+.tutorQuestion:focus { outline: none; }
+.tutorComposer {
+  background: #fff;
+  margin: 1.4rem 0 .65rem;
+  border: 1px solid #bab2ce;
+  border-radius: 1.35rem;
+  padding: .5rem .7rem .7rem;
+  box-shadow: 0 5px 20px #3c19620a;
+  transition: box-shadow .24s, border-color .24s;
+}
+.tutorComposer:focus-within {
+  border-color: #8760d2;
+  box-shadow: 0 0 0 3px #a17aff24, 0 10px 24px #3c19620b;
+}
+.tutorComposer textarea:not(.composer textarea) {
+  display: block;
+  border: 0;
+  border-radius: .8rem;
+  padding: .55rem;
+  min-height: 5.5rem;
+  max-height: 14rem;
+  resize: vertical;
+  box-shadow: none;
+  background: transparent;
+}
+.tutorComposer textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.tutorActions .text-button {
+  color: var(--purple);
+  padding: 0 .5rem;
+}
+.tutorActions .pill { min-height: 2.6rem; }
+.tutorActions .pill:disabled { opacity: .52; }
+.tutorCompare { color: var(--purple); }
+.tutorMode, .skillMap small, .tutorSetup {
+  font-size: .81rem;
+  line-height: 1.45;
+}
+.tutorMode { margin-top: .85rem; }
+.tutorSummary { margin-top: 1.5rem; }
+.tutorSummary p { margin: .75rem 0 1.25rem; }
+.tutor details summary {
+  cursor: pointer;
+  color: var(--purple);
+  font-size: .875rem;
+  font-weight: 560;
+  padding: .5rem 0;
+}
+.tutorSetup button { margin-top: .5rem; }
+.tutorHistory { max-height: 13rem; overflow: auto; }
+.tutorHistory b { display: block; margin: .2rem 0 .6rem; font-weight: 530; }
+.tutorExchange {
+  display: grid;
+  margin-bottom: 1.15rem;
+  gap: .7rem;
+  white-space: pre-wrap;
+}
+.tutorExchange span {
+  background: #efeafe;
+  color: #392662;
+  justify-self: end;
+  max-width: 93%;
+  padding: .72rem 1rem;
+  border-radius: 1.1rem 1.1rem .3rem 1.1rem;
+}
+.tutorNote {
+  background: linear-gradient(118deg, #f3f0ff, #eff5ff 75%, #e9f7f3);
+  border-radius: 1.1rem;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+  max-height: 18rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.tutorNote strong { display: block; margin-top: .28rem; font-weight: 570; }
+.tutorRating {
+  display: block;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.tutorRating select { margin: .35rem 0 .45rem; }
+.tutorCurrent > .tutorActions { margin-top: 1rem; }
+.tutor button.tutorMapToggle { display: none; }
+.skillMap {
+  min-width: 0;
+  background: #f7f6fa;
+  border-radius: 1.3rem;
+  padding: 1.18rem 1rem .9rem;
+}
+.skillMap h3 { font-size: 1.08rem; gap: .48rem; }
+.skillMap h3 svg, .skillMap strong { color: var(--purple); }
+.skillMap > .between { margin: 0 .3rem .8rem; }
+.skillMap > input { margin-bottom: .5rem; }
+.skillList {
+  display: grid;
+  gap: .25rem;
+  overflow: auto;
+  max-height: 22rem;
+  padding: .42rem;
+  margin: -.42rem;
+  scrollbar-width: thin;
+}
+.skillList > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  text-align: left;
+  gap: .22rem .6rem;
+  padding: .65rem;
+  min-height: 2.9rem;
+  border: 1px solid transparent;
+  border-radius: .88rem;
+  font-size: .91rem;
+  width: 100%;
+}
+.skillList > button > span:first-child, .skillList small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.skillList > button:hover { background: #efedf7; }
+.skillList > button[aria-pressed=true] {
+  background: white;
+  color: var(--purple);
+  border-color: #d8ccef;
+  box-shadow: 0 2px 5px #49279209;
+}
+.skillList small { grid-column: 1 / -1; }
+.skillScore {
+  font-variant-numeric: tabular-nums;
+  font-size: .8rem;
+  gap: .4rem;
+  color: #585360;
+}
+.skillBars { display: flex; gap: 3px; }
+.skillBars i {
+  width: .56rem;
+  height: .56rem;
+  border-radius: .16rem;
+  background: #dedce6;
+  transition: background .35s;
+}
+.skillBars .filled { background: #7755ce; }
+.skillMap details {
+  border-top: 1px solid #e4e1ec;
+  margin: .85rem .2rem 0;
+  padding-top: .2rem;
+}
+.skillMap details small { margin: .3rem 0; }
+.skillMap > small { margin: .2rem .25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .tutorCurrent, .tutorExchange { animation: tutorAppear .32s cubic-bezier(.18,.8,.24,1) backwards; }
+  .tutorExchange + .tutorCurrent { animation-delay: .1s; }
+  @keyframes tutorAppear {
+    from { transform: translateY(5px); opacity: 0; filter: blur(2px); }
+  }
+}
+@media (max-width: 760px) {
+  .tutor { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.2rem; }
+  .tutorMain { padding: 0; display: contents; }
+  .tutorMain > * { min-width: 0; }
+  .tutorBar { grid-row: 1; }
+  .tutor[data-map=true] .skillMap { grid-row: 2; }
+  .tutor[data-map=false] .skillMap { display: none; }
+  .tutorStatus:empty { display: none; }
+  .tutor button.tutorMapToggle {
+    display: inline-flex;
+    min-height: 2.5rem;
+    padding-inline: .75rem;
+    gap: .3rem;
+    font-size: .85rem;
+  }
+  .tutorMapToggle[aria-expanded=true] svg { transform: rotate(180deg); }
+  .tutorStatus:not(:empty), .tutorTopic, .tutorExchange, .tutorMode, .tutorSummary {
+    margin: 0;
+  }
+  .tutor { row-gap: .85rem; }
+  .tutorIdentity { font-size: .95rem; gap: .4rem; }
+  .tutorIdentity > span { width: 1.85rem; height: 1.85rem; }
+  .tutorComposer { margin: 1rem 0 0; }
+  .tutorActions .pill { padding-inline: 1rem; }
+  .sampleTools { row-gap: .75rem; }
+}
+@media (max-width: 530px) {
+  .workspace .guide .studyTabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .workspace .guide .studyTabs button { padding-inline: .38rem; min-width: 0; }
+  .workspace .guide .studyTabs button:first-child:nth-last-child(5) { grid-column: 1 / -1; }
+  .sampleTools label, .sampleTools label select.compact { width: 100%; }
+}
+@media (max-width: 370px) {
+  .tutorIdentity > span { display: none; }
+  .tutor button.tutorMapToggle { padding-inline: .5rem; }
+  .tutorNote { padding: .8rem; }
+  .skillMap { padding: .85rem .65rem; }
+  .skillList > button { padding: .6rem .45rem; }
+  .skillBars i { width: .4rem; height: .5rem; }
+}

@@ -1,4 +1,5 @@
 export const POLICY_VERSION = "2026-12-19";
+export const PRIVACY_VERSION = "2026-12-31";
 export const MIN_PASSWORD = 8;
 export const STORAGE_KEY = "freethink.privacy.v1";
 const lifetime = 180 * 86400000;
@@ -22,7 +23,7 @@ export function checkSignup(
     );
   return {
     terms: POLICY_VERSION,
-    privacy: POLICY_VERSION,
+    privacy: PRIVACY_VERSION,
     acceptedAt: new Date().toISOString(),
   };
 }
@@ -59,11 +60,14 @@ export function saveMode(storage: Storage, mode: Mode) {
     storage.setItem(STORAGE_KEY, JSON.stringify({ ...choice, mode }));
 }
 
+// Respect limits on already-open tabs. A new visit never records an age
+// or treats opening the planner as consent to optional features.
 export const ACCESS_KEY = "freethink.access.v1";
-export type AgeBand = "" | "child" | "teen" | "adult";
-export type AccessMode = "blocked" | "restricted" | "standard";
-export function accessFor(band: AgeBand, guardian: boolean): AccessMode | null {
-  if (band === "child") return "blocked";
-  if (band === "teen" && guardian) return "restricted";
-  return band === "adult" ? "standard" : null;
+export function sessionRestriction(storage?: Pick<Storage, "getItem">) {
+  try {
+    const level = (storage ?? sessionStorage).getItem(ACCESS_KEY);
+    return level === "blocked" || level === "restricted" ? level : null;
+  } catch {
+    return "restricted";
+  }
 }

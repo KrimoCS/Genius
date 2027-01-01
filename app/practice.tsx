@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import {
-  Aperture,
   ArrowRight,
   Check,
   CircleCheck,
@@ -8,6 +7,7 @@ import {
   Shuffle,
 } from "lucide-react";
 import { makeGuide, type Card } from "../lib/freethink/study";
+import type { Material } from "../lib/freethink/model";
 import {
   exactMatch,
   focusQuestions,
@@ -18,30 +18,9 @@ import { Progress } from "./progress";
 import { Blank } from "./ui";
 import "./practice.css";
 
-const sample = makeGuide([{
-  id: "photography-example",
-  title: "Intro to Photography · Sample notes",
-  syllabus: false,
-  text: [
-    "Aperture is the opening in a lens that controls how much light enters the camera.",
-    "Shutter speed is the length of time the camera exposes the sensor to light.",
-    "Depth of field is the range of distances that appear sharp in a photograph.",
-    "White balance is an adjustment that makes neutral colors appear neutral under different lighting.",
-    "Contrast is the difference between the light and dark areas of a photograph.",
-  ].join("\n"),
-}]).cards;
-
-export function SamplePractice({ add }: { add: () => void }) {
-  return (
-    <div className="sheet practiceSample">
-      <div className="sampleCourse">
-        <Aperture aria-hidden="true" />
-        <span>Intro to Photography</span>
-        <small>Sample class</small>
-      </div>
-      <Practice cards={sample} add={add} />
-    </div>
-  );
+export function SamplePractice({ material, add }: { material: Material; add: () => void }) {
+  const cards = useMemo(() => makeGuide([material]).cards, [material]);
+  return <Practice cards={cards} add={add} />;
 }
 
 type Round = {
@@ -61,7 +40,10 @@ export function Practice({ cards, add }: { cards: Card[]; add: () => void }) {
   const [feedback, setFeedback] = useState<"answer" | "unsure" | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   // An edit or a source change must never leave questions from old material on screen.
-  const round = session?.bank === bank ? session : null;
+  // Saving a tutor level changes the planner but not the questions.
+  const sameBank = useMemo(() => session?.bank === bank ||
+    !!session && JSON.stringify(session.bank) === JSON.stringify(bank), [session, bank]);
+  const round = sameBank ? session : null;
   const question = round?.list[round.index];
   const missingWord = question?.evidence !== question?.answer;
   const focus = selected.filter((topic) => topics.includes(topic));

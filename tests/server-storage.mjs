@@ -91,6 +91,19 @@ test("Planner validation rejects unknown properties and missing courses before S
   assert.equal(api.db.statements, 0);
 });
 
+test("Study progress stores only a topic, review time and bounded level", async (t) => {
+  const api = storage(t);
+  const skill = { topic: "Contrast", reviewed: 1000, level: 4 };
+  const data = (record) => ({ ...plan, courses: [
+    { ...course, materials: [{ ...material, skills: [record] }] },
+  ] });
+  for (const change of [{ level: 6 }, { level: -1 }, { level: 1.5 }, { reviewed: -1 }, { reply: "text" }])
+    await result(api.put("one", data({ ...skill, ...change })), 400);
+  assert.equal(api.db.statements, 0);
+  await result(api.put("one", data(skill)));
+  assert.deepEqual((await result(api.get("one"))).data, data(skill));
+});
+
 test("Concurrent owners keep separate planners and profiles across three save cycles", async (t) => {
   const api = storage(t);
   const owners = Array.from({ length: 12 }, (_, i) => "owner-" + i);

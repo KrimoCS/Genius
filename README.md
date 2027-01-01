@@ -17,14 +17,20 @@ The scanner uses US month-first dates and rule-based extraction, including Engli
 - **Classes** manages courses, colors and planning-outline preferences.
 - **Deadlines** includes a full timeline, assignment and exam filters, weekly readings, course dates and completed work. Dates marked “week only” or “TBA” stay distinct from exact deadlines.
 - **Drafts** prepares editable starters as material is saved and makes them available seven calendar days before each assignment. Edited drafts are preserved.
-- **Study** offers topic-based practice questions, study guides, flashcards, source editing and a print view.
+- **Study** opens a Socratic tutor alongside practice questions, guides, flashcards, source editing and a print view. Try the binary search or photography samples with an empty planner. For your own material, select a class, choose a source and pick a topic in the skill map.
 - **Apple Calendar** exports a one-time .ics file. You can select a course, add reminders and include weekly reading blocks.
 - The homepage gradient flows automatically without pointer input. It moves gently with reduced motion enabled and stops rendering when it scrolls out of view.
 - See [server](server/README.md) for the optional authenticated storage components.
 
+## Study tutor
+
+Answer in your own words or ask for a hint. After a first attempt you can compare your reasoning with the source. Confirm or adjust your suggested level from 0 to 5. It is a self-assessment. Weaker topics return for review sooner. Saving a level keeps the topic, level and review time with the source. Replacing the source text resets its map. Replies stay in memory and sample progress ends when you leave Study.
+
+The tutor builds questions from local notes. When the browser has an on-device language model ready, it can generate follow-up questions. A supported browser may offer a separate model download. Guided questions still work without a model or network. No API key is required.
+
 ## Privacy and testing
 
-The preview is intended for ages 13 and up. Teen sessions require a guardian declaration and keep dictation and optional preference storage off. This is a self-declaration in the browser. Profile passwords must be at least eight characters. The site does not send marketing emails or collect payments.
+New visits open the syllabus input directly. The terms still require users to be at least 13 and to have guardian permission if under 18. Genius no longer asks for an age range or a guardian declaration. Dictation and saving the input preference require separate permission. Restrictions already set in an older tab remain in effect for that session. Profile passwords must be at least eight characters. The site does not send marketing emails or collect payments.
 
 Find the policy pages and Cookie settings in the footer. Open Data & help for deletion, request templates and license notices. Full syllabus retention requires a separate opt-in. Use Classes → Planner settings for data export. See [the privacy and accessibility review](SAFETY.md) for the implementation checklist, third-party inventory, review limitations and items still open before a public launch.
 

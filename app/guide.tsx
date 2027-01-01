@@ -10,6 +10,7 @@ import {
 import { type Card, makeGuide } from "../lib/freethink/study";
 import { Progress } from "./progress";
 import { Practice } from "./practice";
+import { Tutor } from "./tutor";
 import { Blank, Dot } from "./ui";
 function Flashcards({ list }: { list: Card[] }) {
   const [i, set] = useState(0),
@@ -50,12 +51,14 @@ function Flashcards({ list }: { list: Card[] }) {
 }
 export function Guide({
   course,
+  saveSkill,
   items,
   add,
   edit,
   remove,
 }: {
   course: Course;
+  saveSkill: React.ComponentProps<typeof Tutor>["save"];
   items: Deadline[];
   add: () => void;
   edit: (m: Material) => void;
@@ -70,7 +73,7 @@ export function Guide({
   );
   const { points, cards, topics } = guide;
   const [activeTab, tab] = useState<string | null>(null);
-  const show = activeTab ?? (cards.length ? "Practice" : "Guide");
+  const show = activeTab ?? (cards.length ? "Tutor" : "Guide");
   const practiceTab = useRef<HTMLButtonElement>(null);
   const terms = cards.filter((c) => c.term);
   const other = points.filter(
@@ -111,7 +114,7 @@ export function Guide({
       <div className="sheet">
         <div className="between wrap noPrint">
           <div className="tabs studyTabs" role="group" aria-label="Study tools">
-            {["Practice", "Guide", "Flashcards", "Materials"].map((t) => (
+            {["Tutor", "Practice", "Guide", "Flashcards", "Materials"].map((t) => (
               <button
                 key={t}
                 ref={t === "Practice" ? practiceTab : undefined}
@@ -139,10 +142,14 @@ export function Guide({
             </select>
           )}
         </div>
+        <div hidden={show !== "Tutor"} className="noPrint">
+          <Tutor key={selected?.id || "all"} materials={course.materials}
+            source={selected?.id} add={add} save={saveSkill} />
+        </div>
         <div hidden={show !== "Practice"} className="noPrint">
           <Practice key={selected?.id || "all"} cards={cards} add={add} />
         </div>
-        {show === "Practice" ? null : show === "Materials" ? (
+        {show === "Tutor" || show === "Practice" ? null : show === "Materials" ? (
           course.materials.length ? (
             course.materials.map((m) => (
               <div key={m.id} className="entry">

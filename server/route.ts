@@ -43,6 +43,11 @@ const data = z
             title,
             text: z.string(),
             syllabus: z.boolean(),
+            skills: z.array(z.strictObject({
+              topic: title,
+              level: z.number().int().min(0).max(5),
+              reviewed: z.number().int().min(0).max(8_640_000_000_000_000),
+            })).optional(),
           }),
         ),
       }),

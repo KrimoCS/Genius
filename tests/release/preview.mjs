@@ -32,6 +32,28 @@ test("Profile and study views render untrusted labels as text", async (t) => {
   }
 });
 
+test("A fresh visit opens the syllabus upload and walkthrough without an age prompt", async (t) => {
+  const vite = await componentServer(t);
+  const { default: Genius } = await vite.ssrLoadModule("/app/page.tsx");
+  const globals = {
+    window: { location: new URL("http://localhost/") },
+    sessionStorage: { getItem: () => null },
+  };
+  for (const [key, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, key, original);
+      else delete globalThis[key];
+    });
+  }
+  const html = renderToStaticMarkup(createElement(Genius));
+  assert.match(html, /<textarea\b[^>]*aria-label="Syllabus"/);
+  assert.match(html, /<button\b[^>]*aria-label="Upload file"/);
+  assert.match(html, /<section\b[^>]*aria-label="How Genius works"/);
+  assert.doesNotMatch(html, /<select\b[^>]*id="age"|Choose your age group|Select age range/i);
+});
+
 test("The automatic walkthrough offers all five steps without a play prompt", async (t) => {
   const vite = await componentServer(t);
   const { Demo } = await vite.ssrLoadModule("/app/demo.tsx");
@@ -49,6 +71,33 @@ test("The automatic walkthrough offers all five steps without a play prompt", as
   assert.doesNotMatch(html, /aria-label="(?:play|pause|resume)\b/i);
   // Controls inside inactive scenes must be unreachable during the opening.
   assert.equal((html.match(/\sinert=""/g) ?? []).length, 5);
+});
+
+test("The walkthrough flashcard exposes only the active face and its next action", async (t) => {
+  const vite = await componentServer(t);
+  const { Demo, Flashcard } = await vite.ssrLoadModule("/app/demo.tsx");
+  const { cards: [card] } = await vite.ssrLoadModule("/app/demo-data.ts");
+  const tour = renderToStaticMarkup(createElement(Demo));
+  const question = `${card.from} · Question ${card.q} Reveal answer`;
+  const answer = `${card.from} · Answer ${card.a} Show question`;
+
+  for (const back of [false, true]) {
+    const html = renderToStaticMarkup(createElement(Flashcard, { back, flip() {} }));
+    if (!back) assert.ok(tour.includes(html), "The tour starts with this question");
+    assert.equal(html.match(/<button\b/g)?.length, 1);
+    assert.match(html, /<button\b[^>]*type="button"/);
+    // The other steps keep their own cursor targets, even on the answer side.
+    const targets = Array.from(html.matchAll(/data-aim="([^"]+)"/g), (m) => m[1]);
+    assert.deepEqual(targets, ["flip"]);
+    const faces = html.split(/(?=<span\b[^>]*aria-hidden="(?:true|false)")/).slice(1);
+    assert.deepEqual(faces.map((face) => ({
+      hidden: /^<span\b[^>]*aria-hidden="true"/.test(face),
+      text: face.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
+    })), [
+      { hidden: back, text: question },
+      { hidden: !back, text: answer },
+    ]);
+  }
 });
 
 test("Production build keeps private configuration out of the browser", async (t) => {

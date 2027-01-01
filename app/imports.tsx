@@ -207,6 +207,7 @@ export function Import({
           : "Syllabus"),
       text: study || material || keepSource ? source.trim() : "",
       syllabus: material?.syllabus ?? !study,
+      ...(material?.skills && material.text === source.trim() ? { skills: material.skills } : {}),
     };
     const materials = material
       ? target.materials.map((t) => (t.id === material.id ? m : t))

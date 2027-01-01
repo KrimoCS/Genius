@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type RefObject } from "react";
 import {
   Aperture,
   BookOpen,
@@ -23,6 +23,7 @@ import "./demo.css";
 
 const [card] = cards;
 type Beat = { ms: number; target?: string; delay?: number; typing?: boolean };
+type Point = { x: number; y: number };
 const opening: Beat = { ms: 2450, target: "step-0", delay: 1230 };
 const chapters: {
   name: string; short?: string; Icon: typeof FileText; lead: string; accent: string; beats: Beat[];
@@ -48,10 +49,10 @@ const chapters: {
 
 // Follow real moving targets as the camera zooms, the layout wraps and the
 // chapters change. A visual cursor never dispatches clicks, focus or downloads.
-function usePointer(beat: Beat, active: boolean, type: (count: number) => void) {
+function usePointer(beat: Beat, active: boolean) {
   const pointer = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLElement>(null);
-  const position = useRef<{ x: number; y: number } | null>(null);
+  const position = useRef<Point | null>(null);
   const path = useRef<{ clock: Animation; origin: typeof position.current } | null>(null);
   useEffect(() => {
     const el = pointer.current;
@@ -66,28 +67,48 @@ function usePointer(beat: Beat, active: boolean, type: (count: number) => void) 
       path.current = { clock, origin: beat === opening ? null : position.current };
     const { origin } = path.current;
     const delay = beat.delay ?? 0;
-    let raf = 0;
-    let letters = -1;
+    let from = origin;
+    let aim: Point | null = null;
+    let settled: Point | null = null;
+    let pressed = false;
+    let raf = 0, wake = 0;
+    let opacity = "";
+    const fadeTo = (value: number) => {
+      const next = String(value);
+      if (next !== opacity) el.style.opacity = opacity = next;
+    };
+    // A transform does not resize the control. Measure it once at departure
+    // and once after the zoom, then ease the small correction into the arc.
+    const settleAt = beat.ms - 500;
+    const resize = typeof ResizeObserver !== "undefined" && target
+      ? new ResizeObserver(() => { aim = settled = null; }) : null;
+    if (target && resize) {
+      resize.observe(frame);
+      resize.observe(target);
+    }
     const draw = () => {
       if (line.current !== progress) return;
       const ms = Number(clock.currentTime ?? 0);
-      if (beat.typing) {
-        const count = Math.min(sampleAnswer.length, Math.floor(ms / 115));
-        if (letters !== count) {
-          letters = count;
-          type(count);
-        }
-      }
       if (target && ms >= delay) {
-        const area = frame.getBoundingClientRect();
-        const aim = target.getBoundingClientRect();
-        const x = aim.left - area.left + aim.width * (beat.target === "answer" ? .2 : .55);
-        const y = aim.top - area.top + aim.height * .58;
+        if (!aim || (!settled && ms >= settleAt)) {
+          const area = frame.getBoundingClientRect();
+          const bounds = target.getBoundingClientRect();
+          const center = {
+            x: bounds.left - area.left + bounds.width * (beat.target === "answer" ? .2 : .55),
+            y: bounds.top - area.top + bounds.height * .58,
+          };
+          from ??= { x: area.width * .6, y: area.height * .45 };
+          aim ??= center;
+          if (ms >= settleAt || beat.target?.startsWith("step-")) settled = center;
+        }
+        const correction = Math.min(1, Math.max(0, (ms - settleAt) / 290));
+        const mix = correction * correction * (3 - 2 * correction);
+        const x = aim.x + ((settled?.x ?? aim.x) - aim.x) * mix;
+        const y = aim.y + ((settled?.y ?? aim.y) - aim.y) * mix;
         const t = Math.min(1, (ms - delay) / (beat.ms - delay - 175));
         const ease = t * t * (3 - 2 * t);
-        const from = origin ?? { x: area.width * .6, y: area.height * .45 };
-        const dx = from.x - x;
-        const dy = from.y - y;
+        const dx = from!.x - x;
+        const dy = from!.y - y;
         const distance = Math.max(1, Math.hypot(dx, dy));
         const travel = reduced.matches ? Math.min(1, 125 / distance) : 1;
         const curve = Math.sin(ease * Math.PI) * Math.min(.19, 63 / distance);
@@ -99,27 +120,37 @@ function usePointer(beat: Beat, active: boolean, type: (count: number) => void) 
         const press = Math.max(0, 1 - (beat.ms - ms) / 130);
         const turn = Math.sin(t * Math.PI) * (dx > 0 ? -15 : 15) * travel;
         el.style.transform = `translate3d(${point.x}px,${point.y}px,0) rotate(${turn}deg) scale(${1 - .24 * press})`;
-        el.style.opacity = origin && !reduced.matches && delay > 0
-          ? "1" : String(Math.min(1, (ms - delay) / 175));
-        target.toggleAttribute("data-press", press > 0);
+        fadeTo(origin && !reduced.matches && delay > 0 ? 1 : Math.min(1, (ms - delay) / 175));
+        if (press > 0 && !pressed) {
+          target.setAttribute("data-press", "");
+          pressed = true;
+        }
       } else if (origin) {
         // Keep the full sweep continuous. Shorter arcs fade out at the old
         // control and back in near the new one without a visible jump.
         const fade = reduced.matches || !target;
         const p = Math.min(ms / 385, 1);
         el.style.transform = `translate3d(${origin.x + (fade ? 18 * p * p : 0)}px,${origin.y}px,0) scale(${.76 + .24 * Math.min(1, ms / 135)})`;
-        el.style.opacity = fade ? String(1 - p * p) : "1";
+        fadeTo(fade ? 1 - p * p : 1);
       } else {
-        el.style.opacity = "0";
+        fadeTo(0);
       }
-      raf = requestAnimationFrame(draw);
+      // Only wake up during movement. The CSS clock continues to advance
+      // while the cursor rests, regardless of the screen's refresh rate.
+      const resting = !origin || ms >= (reduced.matches || !target ? 385 : 135);
+      if (resting && !target) return;
+      if (resting && ms < delay - 32)
+        wake = window.setTimeout(() => { raf = requestAnimationFrame(draw); }, delay - ms - 24);
+      else raf = requestAnimationFrame(draw);
     };
     draw();
     return () => {
       cancelAnimationFrame(raf);
-      if (target) target.removeAttribute("data-press");
+      window.clearTimeout(wake);
+      resize?.disconnect();
+      if (target && pressed) target.removeAttribute("data-press");
     };
-  }, [active, beat, type]);
+  }, [active, beat]);
   return { pointer, line };
 }
 
@@ -181,7 +212,7 @@ function Syllabus({ scanned, scan }: { scanned: boolean; scan: (keyboard: boolea
   );
 }
 
-function Flashcard({ back, flip }: { back: boolean; flip: () => void }) {
+export function Flashcard({ back, flip }: { back: boolean; flip: () => void }) {
   return (
     <div className="demoDeck">
       <button type="button" className="demoCard" onClick={flip} data-back={back}>
@@ -201,21 +232,54 @@ function Flashcard({ back, flip }: { back: boolean; flip: () => void }) {
 
 function DemoStudy({
   question,
-  answer,
+  answer: value,
   revealed,
-  typing,
+  typingClock,
+  running,
   manual,
   interact,
 }: {
   question: Question;
   answer: string;
   revealed: boolean;
-  typing: boolean;
+  typingClock: RefObject<HTMLElement | null> | null;
+  running: boolean;
   manual: boolean;
   interact: (topic: Question, text: string, showAnswer: boolean) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const answerId = useId();
+  // A new letter only updates this form. Read the same animation clock as
+  // the cursor so a pause, hidden page or delayed frame never skips ahead.
+  const [letters, type] = useState(0);
+  useEffect(() => {
+    if (!typingClock) {
+      type(0);
+      return;
+    }
+    const line = typingClock.current;
+    const clock = line?.getAnimations?.()[0];
+    if (!clock || !running) return;
+    let timer = 0, raf = 0;
+    const tick = () => {
+      if (typingClock.current !== line) return;
+      const ms = Number(clock.currentTime ?? 0);
+      const count = Math.min(sampleAnswer.length, Math.floor(ms / 115));
+      type(count);
+      if (count < sampleAnswer.length) {
+        timer = window.setTimeout(() => {
+          raf = requestAnimationFrame(tick);
+        }, (count + 1) * 115 - ms);
+      }
+    };
+    tick();
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+    };
+  }, [typingClock, running]);
+  const answer = typingClock ? sampleAnswer.slice(0, letters) : value;
+  const typing = !!typingClock || (!manual && !revealed && !!answer);
   const result = reviewAnswer(question, answer);
   const Status = result.kind === "incorrect" ? CircleX : result.kind === "correct" ? CircleCheckBig : BookOpen;
   return (
@@ -360,7 +424,6 @@ export function Demo() {
   const [phase, setPhase] = useState(0);
   const [question, setQuestion] = useState(firstQuestion);
   const [manualAnswer, setManualAnswer] = useState("");
-  const [letters, type] = useState(0);
   const [manual, setManual] = useState(false);
   const running = visible && !focused;
   const beats = chapters[chapter]?.beats ?? [opening];
@@ -368,9 +431,8 @@ export function Demo() {
   const last = phase === beats.length - 1;
   const duration = beats.reduce((total, cue) => total + cue.ms, 0);
   const start = beats.slice(0, phase).reduce((total, cue) => total + cue.ms, 0);
-  const { pointer, line } = usePointer(beat, running && !manual, type);
-  const example = beat.typing ? sampleAnswer.slice(0, letters)
-    : chapter === 3 && (beat.target === "check" || last) ? sampleAnswer : "";
+  const { pointer, line } = usePointer(beat, running && !manual);
+  const example = chapter === 3 && (beat.target === "check" || last) ? sampleAnswer : "";
 
   useEffect(() => {
     let inView = false;
@@ -397,7 +459,6 @@ export function Demo() {
     if (next === 3) {
       setQuestion(firstQuestion);
       setManualAnswer("");
-      type(0);
     }
   }
 
@@ -433,7 +494,6 @@ export function Demo() {
       className="demo"
       data-running={running}
       data-manual={manual}
-      data-chapter={chapter}
       data-closeup={!last && !manual && !focused}
       data-offscreen={!visible}
       style={{
@@ -522,7 +582,7 @@ export function Demo() {
                 )}
                 {index === 3 && (
                   <DemoStudy question={question} answer={manual ? manualAnswer : example} revealed={revealed}
-                    manual={manual} typing={!manual && !!(beat.typing || beat.target === "check")}
+                    manual={manual} running={running} typingClock={!manual && beat.typing ? line : null}
                     interact={(topic, text, show) => {
                       setQuestion(topic);
                       setManualAnswer(text);
