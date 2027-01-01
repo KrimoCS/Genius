@@ -56,9 +56,10 @@ export function morphMenu(panel: HTMLElement, from: DOMRect, closing = false) {
 }
 
 // Commit the React update between the browser's two workspace snapshots.
-export function transitionWorkspace(update: () => void) {
+export function transitionWorkspace(update: () => void, direction = 0) {
   if (document.startViewTransition) {
     const transition = document.startViewTransition(() => flushSync(update));
+    if (direction) transition.types?.add(direction > 0 ? "planner-forward" : "planner-back");
     // A second click can skip the animation without cancelling navigation.
     void transition.ready.catch(() => {});
     return;
@@ -69,8 +70,9 @@ export function transitionWorkspace(update: () => void) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelector(".workspace")?.animate?.(
     [
-      { opacity: 0, filter: reduced ? "blur(4px)" : "blur(8px)" },
-      { opacity: 1, filter: "blur(0)" },
+      { opacity: 0, filter: reduced ? "blur(4px)" : "blur(8px)",
+        transform: reduced ? "none" : `translateX(${Math.sign(direction) * 32}px)` },
+      { opacity: 1, filter: "blur(0)", transform: "none" },
     ],
     { duration: reduced ? 175 : 285, easing: "ease-out" },
   );

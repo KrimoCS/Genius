@@ -15,15 +15,20 @@
 }
 
 :root {
-  --ink: hsl(255 15% 11%);
-  --ink-mid: hsl(255 10% 25%);
-  --muted: hsl(255 9% 35%);
-  --border: hsl(255 13% 90%);
-  --wash: hsl(255 27% 97%);
-  --focus: hsl(259 58% 38%);
+  --ink: #10211e;
+  --ink-mid: #27443f;
+  --muted: #485e57;
+  --border: #dbe6e2;
+  --focus: #095944;
+  --action: #145d48;
+  --action-hover: #0a4838;
+  --accent-wash: #e0f3e9;
+  --accent-border: #528674;
+  --wash: #f1f7f5;
+  --progress-fill: linear-gradient(105deg, #3b7b42, #188071 50%, #277db4);
   --lift:
-    0 25px 62px -21px rgb(85 34 151 / 0.26),
-    0 6px 16px -6px rgb(81 40 142 / 0.1);
+    0 25px 62px -21px rgb(19 78 68 / 0.26),
+    0 6px 16px -6px rgb(15 68 77 / 0.1);
   --round: 1.65rem;
   --ease: cubic-bezier(0.18, 0.8, 0.24, 1);
   color: var(--ink);
@@ -31,8 +36,8 @@
   font-family: DM, Arial, sans-serif;
   font-size: 100%;
   font-optical-sizing: auto;
-  background: hsl(255 15% 99%);
-  --shadow: 0 12px 40px rgb(49 37 82 / 0.065), 0 2px 5px rgb(49 37 82 / 0.03);
+  background: #fbfdfc;
+  --shadow: 0 12px 40px rgb(20 55 50 / 0.065), 0 2px 5px rgb(20 55 50 / 0.03);
 }
 body,
 h1,
@@ -96,8 +101,8 @@ img {
   display: block;
 }
 ::selection {
-  background: #f7c8db;
-  color: #281636;
+  background: #bae5d5;
+  color: #112e2a;
 }
 h1,
 h2,
@@ -183,7 +188,8 @@ nav {
 .nav:hover,
 .nav.on,
 .nav[aria-expanded="true"] {
-  background: #ffffff70;
+  background: #e6f6efbf;
+  color: var(--focus);
 }
 .nav svg,
 .mode svg {
@@ -195,17 +201,17 @@ nav {
   border-radius: 40px;
   padding: 0 19px;
   white-space: nowrap;
-  background: #fff;
-  border: 1px solid #15131e21;
+  background: #f2f9fb;
+  border: 1px solid #bfd5db;
   font-weight: 580;
 }
 .pill:hover {
-  background: #f6f5f5;
+  background: #e0f2f7;
   box-shadow: 0 2px 7px #00000008;
 }
 .calendar {
-  border-color: #14121b36;
-  background: #ffffff4f;
+  border-color: #83adad;
+  background: #e5f6f1d9;
 }
 .calendar svg {
   width: 16px;
@@ -213,13 +219,13 @@ nav {
 }
 .dark,
 .dark:hover {
-  background: var(--ink);
+  background: var(--action);
   color: white;
   border-color: transparent;
-  box-shadow: 0 2px 3px #1f162817;
+  box-shadow: 0 2px 3px #123d3717;
 }
 .dark:hover:not(:disabled) {
-  background: #343237;
+  background: var(--action-hover);
 }
 .icon {
   width: 36px;
@@ -259,7 +265,7 @@ nav {
   flex-shrink: 0;
 }
 .popup button:hover {
-  background: #f5f4f5;
+  background: var(--wash);
 }
 .popup button span {
   overflow: hidden;
@@ -352,8 +358,8 @@ dialog.accountMenu {
   border: 1px solid #2014300b;
   border-radius: 29px;
   box-shadow:
-    0 24px 60px -14px #4116382b,
-    0 5px 16px #2207370b,
+    0 24px 60px -14px #1341352b,
+    0 5px 16px #0e35380b,
     0 1px 2px #25192909;
   --composer-scale: 1.022;
   transition: box-shadow 0.25s, scale 0.36s var(--ease);
@@ -367,11 +373,11 @@ dialog.accountMenu {
 .composer.hover {
   box-shadow:
     0 0 0 3px #ffffff70,
-    0 24px 60px -12px #4116383d,
-    0 5px 16px #2207370f;
+    0 24px 60px -12px #1341353d,
+    0 5px 16px #0e35380f;
 }
 .composer.hover {
-  background: #fff6ff;
+  background: #edf9f2;
 }
 .composer textarea {
   width: 100%;
@@ -388,7 +394,7 @@ dialog.accountMenu {
   max-height: min(190px, 26svh);
 }
 .composer textarea::placeholder {
-  color: #77747e;
+  color: #596962;
   opacity: 1;
 }
 .bar {
@@ -420,11 +426,11 @@ dialog.accountMenu {
 }
 .mode:hover,
 .mode[aria-expanded="true"] {
-  background: #f6f5f6;
+  background: var(--accent-wash);
 }
 .mic.active {
-  color: #b31846;
-  background: #fee8ed;
+  color: #a12d1c;
+  background: #ffebe3;
 }
 .scan {
   min-height: 36px;
@@ -433,7 +439,7 @@ dialog.accountMenu {
 .message {
   display: inline-block;
   max-width: min(100%, 600px);
-  color: #872844;
+  color: #8d2e1e;
   font-size: 0.94rem;
   background: #fff;
   padding: 10px 16px;
@@ -507,7 +513,7 @@ dialog.accountMenu {
   }
   .nav.on,
   .nav:hover {
-    background: #f6f4f7;
+    background: var(--accent-wash);
   }
   .tools {
     margin-top: 12px;
@@ -517,7 +523,7 @@ dialog.accountMenu {
     box-shadow: none;
     width: 100%;
     border: none;
-    background: #faf9fb;
+    background: var(--wash);
   }
 }
 @media (max-width: 650px) {
@@ -723,13 +729,13 @@ textarea:not(.composer textarea) {
 input:not([type="checkbox"], [type="file"]):focus,
 textarea:not(.composer textarea):focus,
 select:focus {
-  border-color: #8774a8;
-  box-shadow: 0 0 0 3px #8d6acf11;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px #15976a21;
 }
 input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--ink);
+  accent-color: var(--action);
   margin: 0;
   cursor: pointer;
   flex-shrink: 0;
@@ -766,7 +772,7 @@ h2 .dot {
 .tabs {
   gap: 3px;
   border: 1px solid #1510180b;
-  background: #f2eff3;
+  background: var(--wash);
   padding: 4px;
   border-radius: 24px;
   width: fit-content;
@@ -782,9 +788,9 @@ h2 .dot {
   color: var(--muted);
 }
 .tabs button.active {
-  background: #fff;
+  background: var(--accent-wash);
   color: var(--ink);
-  box-shadow: 0 1px 4px #40305116;
+  box-shadow: inset 0 0 0 1px var(--accent-border);
 }
 .sheet,
 .course,
@@ -874,12 +880,12 @@ h2 .dot {
   flex-shrink: 0;
 }
 .tick:hover {
-  border-color: #221730;
+  border-color: var(--focus);
 }
 .tick.checked {
   color: white;
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--action);
+  border-color: var(--action);
 }
 .tick svg {
   width: 15px;
@@ -997,7 +1003,7 @@ article summary {
   min-height: 240px;
   margin: 12px 0 20px;
   width: 100%;
-  --card-fill: linear-gradient(130deg, #e2eaff, #ffe7f7 45%, #e4dcff);
+  --card-fill: linear-gradient(130deg, #e0f1fb, #e0f5ec 53%, #e6f2d9);
   background: var(--card-fill);
   gap: 22px;
 }
@@ -1012,7 +1018,7 @@ article summary {
 }
 .hint {
   font-size: 0.97rem;
-  background: #f7f5fa;
+  background: var(--wash);
   padding: 15px 17px;
   border-radius: 14px;
   color: var(--muted);
@@ -1152,11 +1158,11 @@ dialog.accountMenu.folding::backdrop {
 }
 .warn,
 .dangerIcon {
-  color: #ac205a;
+  color: #a42e21;
 }
 .danger,
 .danger:hover {
-  background: #9d2258;
+  background: #9f3024;
   color: white;
 }
 .review {
@@ -1216,7 +1222,7 @@ textarea.writing {
   width: max-content;
 }
 .toast.error {
-  background: #9d2840;
+  background: #962c1f;
 }
 dialog .toast {
   top: 20px;
@@ -1408,9 +1414,9 @@ dialog .toast {
   font-weight: 550;
 }
 .signupFields .authField input[aria-invalid="true"] {
-  background-color: #fff7fa;
-  border-color: #b42a60;
-  outline-color: #ac205a !important;
+  background-color: #fff8f5;
+  border-color: #b53323;
+  outline-color: #a42e21 !important;
 }
 .password {
   position: relative;
@@ -1493,17 +1499,17 @@ a {
 input::placeholder,
 textarea::placeholder,
 .composer textarea::placeholder {
-  color: #686373;
+  color: #596962;
   opacity: 1;
 }
 input:not([type="checkbox"], [type="file"]),
 textarea:not(.composer textarea),
 select {
-  border-color: #908b96;
+  border-color: #7b9089;
 }
 .tick,
 .upload {
-  border-color: #817b8a;
+  border-color: #708983;
 }
 .legalFooter {
   margin-top: auto;
@@ -1584,12 +1590,12 @@ select {
   flex: 1;
   font-size: 0.9rem;
   padding: 0 15px;
-  background: #f7f5fa;
-  border-color: #a39dab;
+  background: var(--wash);
+  border-color: #7b9089;
 }
 .choiceActions .pill:hover {
-  background: #eee9f5;
-  border-color: #716780;
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
 }
 .policy p {
   line-height: 1.65;
@@ -1703,8 +1709,8 @@ dialog :focus {
   background: #fff;
   border-radius: 27px;
   box-shadow:
-    0 24px 60px -14px #41163829,
-    0 3px 7px #2711310d;
+    0 24px 60px -14px #13413529,
+    0 3px 7px #1439380d;
   padding: 23px 26px;
   text-align: left;
   max-width: 518px;
@@ -1797,11 +1803,11 @@ button.pill {
 }
 .dark,
 .dark:hover {
-  background: var(--ink);
-  box-shadow: 0 3px 8px -3px rgb(47 22 96 / 0.33);
+  background: var(--action);
+  box-shadow: 0 3px 8px -3px rgb(15 70 59 / 0.33);
 }
 .dark:hover:not(:disabled) {
-  background: var(--ink-mid);
+  background: var(--action-hover);
 }
 .brand,
 .welcome h1 {
@@ -1937,7 +1943,7 @@ small,
   color: var(--muted);
 }
 .tabs button.active {
-  color: var(--ink);
+  color: var(--focus);
 }
 .entry {
   padding-block: 1.28rem;
@@ -1973,14 +1979,14 @@ small,
   font-weight: 640;
 }
 .track {
-  background: #e5dfef;
+  background: #dceae6;
   border-radius: 12px;
   height: 0.42rem;
   overflow: hidden;
 }
 .track > div {
   height: 100%;
-  background: linear-gradient(105deg, #5655c7 8%, #8255db 50%, #db65ac 97%);
+  background: var(--progress-fill);
   transform-origin: left center;
   transition: transform 0.55s var(--ease);
   border-radius: inherit;
@@ -1992,21 +1998,10 @@ small,
   flex-wrap: wrap;
   font-weight: 530;
 }
-.flash {
-  background: linear-gradient(
-    141deg,
-    #e6edff 0%,
-    #e6e7ff 16%,
-    #f7e9ff 40%,
-    #ffebf9 61%,
-    #f8e6ff 75%,
-    #e8e5ff 95%
-  );
-}
 mark {
   background: linear-gradient(
     transparent 12%,
-    #f1e8ff 12% 95%,
+    var(--accent-wash) 12% 95%,
     transparent 95%
   );
   color: var(--ink);
@@ -2285,8 +2280,8 @@ dd,
     box-shadow:
       0 -2px 0 6px white,
       0 -2px 0 9px rgb(255 255 255 / 0.52),
-      0 32px 64px -14px rgb(83 32 156 / 0.32),
-      0 10px 24px -6px rgb(77 34 130 / 0.18);
+      0 32px 64px -14px rgb(17 73 60 / 0.32),
+      0 10px 24px -6px rgb(12 62 79 / 0.18);
   }
   .composer:hover:not(.hover, :has(textarea:disabled, button:hover, .popup:hover))::after {
     opacity: 1;
@@ -2295,7 +2290,7 @@ dd,
   textarea.source:enabled:hover:not(:focus) {
     background-image: radial-gradient(
       210px circle at var(--light-at, center),
-      rgb(163 126 255 / 0.16),
+      rgb(55 167 145 / 0.16),
       transparent
     );
   }
@@ -2303,14 +2298,14 @@ dd,
     transition: box-shadow 0.2s var(--ease), border-color 0.2s;
   }
   textarea.source:enabled:hover:not(:focus) {
-    border-color: #a08bc9;
-    box-shadow: 0 7px 20px -6px rgb(72 36 127 / 0.25);
+    border-color: #609984;
+    box-shadow: 0 7px 20px -6px rgb(16 79 68 / 0.25);
   }
   :is(button:enabled, a.nav):hover:not(:active) {
     background-image:
       radial-gradient(
         90px circle at var(--light-at, center),
-        var(--light-color, rgb(142 99 238 / 0.13)),
+        var(--light-color, rgb(33 158 120 / 0.13)),
         transparent
       ),
       var(--card-fill, none);
@@ -2324,8 +2319,8 @@ dd,
   :is(.pill, .mode, .nav, .icon, .tick, .flash, .palette button, .tabs button):hover:not(:disabled, :active) {
     box-shadow:
       0 0 0 2px rgb(255 255 255 / 0.55),
-      0 9px 18px -5px rgb(62 28 119 / 0.34),
-      0 2px 5px rgb(50 30 91 / 0.09);
+      0 9px 18px -5px rgb(16 77 68 / 0.34),
+      0 2px 5px rgb(17 58 66 / 0.09);
   }
 }
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { sessionRestriction } from "../lib/freethink/consent";
 import { SkyFlow } from "./sky-flow";
 import { Policies } from "./policies";
+import { Appearance } from "./appearance";
 
 const noop = () => {};
 export function Access({
@@ -22,6 +23,7 @@ export function Access({
           <img src="/epiphany.svg" alt="" />
           Genius
         </span>
+        <Appearance />
         <a className="nav" href="#help">
           Privacy &amp; help
         </a>

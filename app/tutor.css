@@ -17,10 +17,9 @@
 }
 .sampleTools label select.compact {
   max-width: 100%;
-  color: #211e2b;
+  color: var(--ink);
 }
 .tutor {
-  --purple: #5734af;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 34%);
   gap: clamp(1.35rem, 4vw, 3.8rem);
@@ -39,7 +38,7 @@
 .tutorIdentity {
   font-weight: 650;
   letter-spacing: -.025em;
-  color: #3f2c65;
+  color: var(--focus);
 }
 .tutorIdentity > span {
   display: grid;
@@ -47,19 +46,19 @@
   width: 2.15rem;
   height: 2.15rem;
   border-radius: 50%;
-  color: #43267d;
-  background: linear-gradient(135deg, #cfe7f6, #e1d6fa 57%, #f6d7e8);
+  color: #104c43;
+  background: linear-gradient(135deg, #c9e6f9, #c8eadf 57%, #e2efcc);
 }
 .tutorStatus:not(:empty) {
   margin-top: .85rem;
-  color: #21634c;
+  color: var(--focus);
   font-size: .89rem;
   font-weight: 580;
 }
 .tutorTopic {
   margin: 1.5rem 0 .65rem;
   font-size: .9rem;
-  color: var(--purple);
+  color: var(--focus);
   flex-wrap: wrap;
 }
 .tutorTopic > span {
@@ -79,15 +78,15 @@
 .tutorComposer {
   background: #fff;
   margin: 1.4rem 0 .65rem;
-  border: 1px solid #bab2ce;
+  border: 1px solid #94ada3;
   border-radius: 1.35rem;
   padding: .5rem .7rem .7rem;
-  box-shadow: 0 5px 20px #3c19620a;
+  box-shadow: 0 5px 20px #1044370a;
   transition: box-shadow .24s, border-color .24s;
 }
 .tutorComposer:focus-within {
-  border-color: #8760d2;
-  box-shadow: 0 0 0 3px #a17aff24, 0 10px 24px #3c19620b;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px #22937129, 0 10px 24px #1044370b;
 }
 .tutorComposer textarea:not(.composer textarea) {
   display: block;
@@ -105,12 +104,12 @@
   box-shadow: none !important;
 }
 .tutorActions .text-button {
-  color: var(--purple);
+  color: var(--focus);
   padding: 0 .5rem;
 }
 .tutorActions .pill { min-height: 2.6rem; }
 .tutorActions .pill:disabled { opacity: .52; }
-.tutorCompare { color: var(--purple); }
+.tutorCompare { color: var(--focus); }
 .tutorMode, .skillMap small, .tutorSetup {
   font-size: .81rem;
   line-height: 1.45;
@@ -120,7 +119,7 @@
 .tutorSummary p { margin: .75rem 0 1.25rem; }
 .tutor details summary {
   cursor: pointer;
-  color: var(--purple);
+  color: var(--focus);
   font-size: .875rem;
   font-weight: 560;
   padding: .5rem 0;
@@ -135,15 +134,15 @@
   white-space: pre-wrap;
 }
 .tutorExchange span {
-  background: #efeafe;
-  color: #392662;
+  background: var(--accent-wash);
+  color: var(--ink);
   justify-self: end;
   max-width: 93%;
   padding: .72rem 1rem;
   border-radius: 1.1rem 1.1rem .3rem 1.1rem;
 }
 .tutorNote {
-  background: linear-gradient(118deg, #f3f0ff, #eff5ff 75%, #e9f7f3);
+  background: linear-gradient(118deg, #eaf6ef, #eaf6fb);
   border-radius: 1.1rem;
   padding: 1rem 1.1rem;
   margin: 1rem 0;
@@ -162,12 +161,12 @@
 .tutor button.tutorMapToggle { display: none; }
 .skillMap {
   min-width: 0;
-  background: #f7f6fa;
+  background: var(--wash);
   border-radius: 1.3rem;
   padding: 1.18rem 1rem .9rem;
 }
 .skillMap h3 { font-size: 1.08rem; gap: .48rem; }
-.skillMap h3 svg, .skillMap strong { color: var(--purple); }
+.skillMap h3 svg, .skillMap strong { color: var(--focus); }
 .skillMap > .between { margin: 0 .3rem .8rem; }
 .skillMap > input { margin-bottom: .5rem; }
 .skillList {
@@ -196,31 +195,31 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.skillList > button:hover { background: #efedf7; }
+.skillList > button:hover { background: var(--accent-wash); }
 .skillList > button[aria-pressed=true] {
   background: white;
-  color: var(--purple);
-  border-color: #d8ccef;
-  box-shadow: 0 2px 5px #49279209;
+  color: var(--focus);
+  border-color: var(--accent-border);
+  box-shadow: 0 2px 5px #165b520d;
 }
 .skillList small { grid-column: 1 / -1; }
 .skillScore {
   font-variant-numeric: tabular-nums;
   font-size: .8rem;
   gap: .4rem;
-  color: #585360;
+  color: var(--muted);
 }
 .skillBars { display: flex; gap: 3px; }
 .skillBars i {
   width: .56rem;
   height: .56rem;
   border-radius: .16rem;
-  background: #dedce6;
+  background: #d3e3dd;
   transition: background .35s;
 }
-.skillBars .filled { background: #7755ce; }
+.skillBars .filled { background: #20785d; }
 .skillMap details {
-  border-top: 1px solid #e4e1ec;
+  border-top: 1px solid var(--border);
   margin: .85rem .2rem 0;
   padding-top: .2rem;
 }

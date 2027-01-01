@@ -1,6 +1,6 @@
 "use client";
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   FilePlus2,
@@ -23,10 +23,9 @@ import {
   Options,
   Settings,
 } from "./edit";
-import { Guide } from "./guide";
-import { SamplePractice } from "./practice";
-import { SampleStudy } from "./tutor";
-import { recordSkill } from "../lib/freethink/tutor";
+import { Study } from "./study-loader";
+import { plannerTabs, usePlannerSwipe } from "./swipe";
+import { PlannerTabs } from "./planner-tabs";
 import {
   type Planner,
   type Deadline,
@@ -206,11 +205,13 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
       );
     }
     if (!panel && p !== "Home" && (p !== page || course !== selected)) {
-      transitionWorkspace(navigate);
+      const direction = page === "Home" ? 0 : plannerTabs.indexOf(p) - plannerTabs.indexOf(page);
+      transitionWorkspace(navigate, direction);
     } else {
       navigate();
     }
   }
+  const swipe = usePlannerSwipe(page, ready && !panel && !busy, go, transitionWorkspace);
   const close = () => {
     if (!saving.current) open(null);
   };
@@ -245,10 +246,26 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
       },
     });
   }
-  const list = plan.items
-    .filter((d) => !selected || selected === d.course)
-    .sort(order);
-  const displayed = list.filter((d) =>
+  // Typing on Home and opening dialogs should never re-sort the semester.
+  const isHome = page === "Home";
+  const list = useMemo(
+    () => isHome ? [] : plan.items.filter((d) => !selected || selected === d.course).sort(order),
+    [isHome, plan.items, selected],
+  );
+  // One pass over the ordered deadlines replaces a filter and sort per class.
+  const upcoming = useMemo(() => {
+    const byCourse = new Map<string, { count: number; first: string }>();
+    if (page === "Classes") {
+      for (const d of list) {
+        if (d.done || d.date < now) continue;
+        const entry = byCourse.get(d.course);
+        if (entry) entry.count++;
+        else byCourse.set(d.course, { count: 1, first: d.date });
+      }
+    }
+    return byCourse;
+  }, [list, page, now]);
+  const displayed = page !== "Deadlines" ? [] : list.filter((d) =>
     group === "Done"
       ? d.done
       : !d.done &&
@@ -259,7 +276,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
           (group === "Weekly work" && d.kind === "Reading") ||
           (group === "Course" && d.kind === "Course")),
   );
-  const drafts = list.filter(
+  const drafts = page !== "Drafts" ? [] : list.filter(
     (d) =>
       d.date &&
       d.timing !== "week" &&
@@ -267,8 +284,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
       (!d.done || d.draft !== undefined),
   );
   const current = plan.courses.find((c) => c.id === selected);
-  const study = page === "Study guides",
-    isHome = page === "Home";
+  const study = page === "Study guides";
   const props = { plan, save, busy, close };
   function title(d: Deadline) {
     const c = plan.courses.find((c) => c.id === d.course);
@@ -298,7 +314,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
     </div>
   ) : null;
   return (
-    <div className={isHome ? "shell" : "shell inner"}>
+    <div className={isHome ? "shell" : "shell inner"} {...swipe}>
       {isHome && <Sky />}
       <a
         className="skip"
@@ -319,6 +335,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
         open={(type, anchor) => open({ type, anchor })}
         choose={(c) => go(c ? "Deadlines" : "Classes", c)}
       />
+      {!isHome && <PlannerTabs page={page} go={go} />}
       {isHome ? (
         <Home
           restricted={restricted}
@@ -384,8 +401,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
               <p className="lead">
                 Add your notes for a guided lesson, or try a sample below.
               </p>
-              <SampleStudy add={() => add(true, "")}
-                practice={(material) => <SamplePractice key={material.id} material={material} add={() => add(true, "")} />} />
+              <Study sample add={() => add(true, "")} />
             </>
           ) : !plan.courses.length ? (
             <Blank
@@ -405,9 +421,7 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
               )}
               <div className="classGrid">
                 {plan.courses.map((c) => {
-                  const upcoming = plan.items
-                    .filter((d) => d.course === c.id && d.date >= now && !d.done)
-                    .sort(order);
+                  const pending = upcoming.get(c.id);
                   const openClass = () =>
                     go(study ? "Study guides" : "Deadlines", c.id);
                   return (
@@ -429,10 +443,10 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
                         {study
                           ? c.materials.length +
                             (c.materials.length === 1 ? " source" : " sources")
-                          : upcoming.length +
+                          : (pending?.count ?? 0) +
                             " pending · " +
-                            (upcoming[0]
-                              ? "Next " + showDate(upcoming[0].date, false)
+                            (pending
+                              ? "Next " + showDate(pending.first, false)
                               : "No upcoming dates")}
                       </p>
                       <div className="actions wrap">
@@ -455,10 +469,11 @@ function PlannerApp({ restricted, initialPage }: { restricted: boolean; initialP
               </div>
             </>
           ) : study && current ? (
-            <Guide
+            <Study
               key={JSON.stringify([profile?.lookup, current.id])}
               course={current}
-              saveSkill={(source, skill) => save(recordSkill(plan, current.id, source, skill))}
+              plan={plan}
+              save={save}
               items={list}
               add={() => add(true, current.id)}
               edit={(m) => add(true, current.id, m)}

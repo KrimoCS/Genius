@@ -1,5 +1,6 @@
 "use client";
 import {
+  memo,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -23,9 +24,11 @@ import {
   Square,
 } from "lucide-react";
 import type { Course } from "../lib/freethink/model";
-import { Demo } from "./demo";
+import { Appearance } from "./appearance";
+import { Demo as Walkthrough } from "./demo";
 import { morphMenu, type MenuAnchor } from "./atmosphere";
 import { readFiles, formats } from "../lib/freethink/files";
+const Demo = memo(Walkthrough);
 export type Page = "Home" | "Classes" | "Deadlines" | "Drafts" | "Study guides";
 export type Mode = "Syllabus" | "Study material";
 export type Entry = { mode: Mode; text: string; name: string };
@@ -318,6 +321,7 @@ export function Header({
           )}
         </div>
       </div>
+      <Appearance />
       <button
         aria-label={menu ? "Close menu" : "Open menu"}
         className="mobile icon"

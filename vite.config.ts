@@ -42,6 +42,16 @@ export default defineConfig(({ mode, command }) => {
     // Only the public card origin above is consumed, on the build side.
     envPrefix: [],
     appType: "mpa",
+    // A planner update can reuse the cached React runtime. Vite preloads it with the entry.
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [{ name: "react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ }],
+          },
+        },
+      },
+    },
     server: {
       headers: headers(true),
       fs: {

@@ -50,6 +50,7 @@ test("A fresh visit opens the syllabus upload and walkthrough without an age pro
   const html = renderToStaticMarkup(createElement(Genius));
   assert.match(html, /<textarea\b[^>]*aria-label="Syllabus"/);
   assert.match(html, /<button\b[^>]*aria-label="Upload file"/);
+  assert.match(html, /<button\b[^>]*aria-label="Dark mode"[^>]*aria-pressed="false"/);
   assert.match(html, /<section\b[^>]*aria-label="How Genius works"/);
   assert.doesNotMatch(html, /<select\b[^>]*id="age"|Choose your age group|Select age range/i);
 });

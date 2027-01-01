@@ -8,7 +8,7 @@ import { makeGuide } from "../lib/freethink/study";
 export const course: Course = {
   id: "sample-photography",
   name: "Intro to Photography",
-  color: "#6455d7",
+  color: "#3975dc",
   materials: [{
     id: "sample-notes",
     title: "Exposure notes",

@@ -5,14 +5,19 @@
   /* Let the papers, shadows and cursor travel past the layout columns. */
   overflow-x: clip;
 }
-@media (max-width: 925px) {
-  .shell:has(.demo) header > :is(.mobile, a.nav) { margin-left: auto; }
-}
 
 /* Only the example itself has a surface. The page sky continues behind it. */
 .demo {
-  --violet: #6643cc;
-  --paper-shadow: 0 22px 42px -20px #31244547, 0 4px 12px -6px #3a235a26;
+  --headline: linear-gradient(105deg, #204e22, #075047 49%, #124978);
+  --sky: #11577e;
+  --sky-wash: #e2f2fc;
+  --forest: #2e662d;
+  --paper: #fffffffa;
+  --edge: #fff;
+  --highlight: #ffdf89;
+  --underline: linear-gradient(90deg, #518e45, #25827b 52%, #3389c1);
+  --date-fill: #15614d;
+  --paper-shadow: 0 22px 42px -20px #123e4140, 0 4px 12px -6px #11364626;
   --arrive: cubic-bezier(.2,.8,.22,1);
   position: relative;
   width: min(100%, 62rem);
@@ -80,10 +85,10 @@
   animation: reelWords .7s var(--arrive) .08s backwards;
 }
 .demoTitle em {
-  color: var(--violet);
+  color: var(--focus);
   font-style: normal;
   padding-right: .06em;
-  background: linear-gradient(105deg, #432caa, #6b329f 62%, #913074);
+  background: var(--headline);
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation-delay: .26s;
@@ -95,8 +100,8 @@
   right: 0;
   top: calc(100% + .02em);
   height: .17em;
-  background: url("/line.svg") center / 100% 100% no-repeat;
-  filter: invert(34%) sepia(76%) saturate(2300%) hue-rotate(233deg);
+  background: var(--underline);
+  mask: url("/line.svg") center / 100% 100% no-repeat;
   animation: reelDraw .62s var(--arrive) .65s backwards;
 }
 .demoArt {
@@ -121,8 +126,8 @@
   transition-delay: .5s;
 }
 .demoSheet, button.demoTask {
-  border: 1px solid white;
-  background: #fffffffa;
+  border: 1px solid var(--edge);
+  background: var(--paper);
   border-radius: 1.18rem;
   box-shadow: var(--paper-shadow);
 }
@@ -150,7 +155,7 @@
   position: relative;
   font-size: .91rem;
   font-weight: 560;
-  color: #4e485e;
+  color: var(--ink-mid);
   border-radius: .83rem;
   --hover-scale: 1.025;
 }
@@ -166,7 +171,7 @@
   display: block;
   border-radius: 1rem;
   overflow: hidden;
-  background: #60429e14;
+  background: #397c731f;
 }
 .demoLine {
   position: absolute;
@@ -178,7 +183,7 @@
   height: 100%;
   transform-origin: left;
   border-radius: inherit;
-  background: linear-gradient(90deg, #7251d6, #d879bf);
+  background: var(--progress-fill);
 }
 .demoLine i { animation: reelTime var(--beat) linear both; }
 .demoOpening .demoLine { opacity: 0; }
@@ -198,7 +203,7 @@
 }
 .demoOrbit > svg {
   fill: none;
-  stroke: #977bc499;
+  stroke: #518c8999;
   stroke-width: .185px;
   mask-image: radial-gradient(ellipse 30% 27%, transparent 56%, black);
 }
@@ -214,18 +219,18 @@
   aspect-ratio: 1;
   border-radius: 32%;
   translate: -50% -50%;
-  color: #734dd3;
-  background: linear-gradient(140deg, #fff 36%, #f6f3ff);
+  color: var(--sky);
+  background: linear-gradient(140deg, #fff 36%, #ecf8f1);
   border: 1px solid #fff;
-  box-shadow: 0 12px 27px -12px #6b4bc36e, 0 0 26px #9070f73d,
-    inset 0 -3px 4px #8673be13;
+  box-shadow: 0 12px 27px -12px #12574c55, 0 0 26px #54abcf36,
+    inset 0 -3px 4px #408b7513;
   animation: reelPop .76s cubic-bezier(.16,1.34,.32,1) calc(160ms + var(--order) * 84ms) backwards,
     reelDrift 4s ease-in-out calc(-.75s * var(--order)) infinite alternate;
 }
-.demoSatellite:nth-of-type(2) { color: #1a957a; }
-.demoSatellite:nth-of-type(3) { color: #b73f92; }
-.demoSatellite:nth-of-type(4) { color: #3873dc; }
-.demoSatellite:nth-of-type(5) { color: #e35759; }
+.demoSatellite:nth-of-type(2) { color: var(--forest); }
+.demoSatellite:nth-of-type(3) { color: #936323; }
+.demoSatellite:nth-of-type(4) { color: #1a73ad; }
+.demoSatellite:nth-of-type(5) { color: #107668; }
 .demoSatellite svg { width: 51%; height: 51%; }
 .demoBrand {
   position: relative;
@@ -252,7 +257,7 @@
   transform: rotate(5.5deg) translateY(-.35rem);
   background: #ffffff94;
   z-index: -1;
-  box-shadow: 0 2px 5px #5242860a;
+  box-shadow: 0 2px 5px #1449420a;
 }
 .demoHeading, .demoPaper > div, .demoTask, .demoTally, .demoFlip,
 .demoFace small, .demoStudyHeading, .demoTopics, .demoAnswer, .demoExport {
@@ -275,8 +280,8 @@
   display: grid;
   place-items: center;
   border-radius: .8rem;
-  background: linear-gradient(140deg,#f6eeff,#e8e9ff);
-  color: var(--violet);
+  background: linear-gradient(140deg, var(--accent-wash), var(--sky-wash));
+  color: var(--focus);
 }
 .demoFile svg { width: 1.44rem; height: 1.44rem; }
 .demo .demoScan { position: relative; margin-left: auto; flex: none; min-width: 5.55rem; }
@@ -285,7 +290,7 @@
   min-height: 2.95rem;
   font-size: .95rem;
   font-weight: 500;
-  border-top: 1px solid #31205114;
+  border-top: 1px solid var(--border);
   animation: reelSlide .64s var(--arrive) .34s backwards;
 }
 .demoPaper > div:nth-child(2) { animation-delay: .44s; }
@@ -301,7 +306,7 @@
   content: "";
   position: absolute;
   inset: 6% .6rem 3% -.27rem;
-  background: #ffe499;
+  background: var(--highlight);
   transform: rotate(-3deg);
   border-radius: .24rem;
   z-index: -1;
@@ -316,8 +321,8 @@
   pointer-events: none;
   inset: -1rem -.58rem 1rem;
   background:
-    linear-gradient(90deg,transparent,#a281f1 20%,#7254db 70%,transparent) 0 1rem / 100% 2px no-repeat,
-    radial-gradient(ellipse, #905bdc42, transparent 72%) center top / 100% 1.7rem no-repeat;
+    linear-gradient(90deg,transparent,#59aae2 20%,#19815e 70%,transparent) 0 1rem / 100% 2px no-repeat,
+    radial-gradient(ellipse, #3b9eb147, transparent 72%) center top / 100% 1.7rem no-repeat;
   animation: reelScan 1.05s ease-in-out both;
 }
 .demoList {
@@ -351,8 +356,8 @@ button.demoTask {
 .demoTask strong { position: relative; font-weight: 570; white-space: normal; }
 .demoTask time, .demoAgenda time {
   border-radius: .58rem;
-  background: #f2edff;
-  color: #5435aa;
+  background: var(--sky-wash);
+  color: var(--sky);
   text-align: center;
   font-size: .82rem;
   font-weight: 600;
@@ -364,19 +369,19 @@ button.demoTask {
   border-radius: 50%;
   width: 1.32rem;
   height: 1.32rem;
-  border: 1.5px solid #a9a1bc;
+  border: 1.5px solid #6e8a82;
   display: grid;
   place-items: center;
   flex: none;
 }
 .demoTick svg { width: .86rem; height: .86rem; stroke-width: 3; }
 .demoTask[aria-pressed="true"] .demoTick {
-  background: #21836a;
-  border-color: #21836a;
+  background: var(--date-fill);
+  border-color: var(--date-fill);
   color: white;
   animation: reelPop .52s cubic-bezier(.2,1.6,.35,1);
 }
-.demoTask[aria-pressed="true"] strong { color: #676374; }
+.demoTask[aria-pressed="true"] strong { color: var(--muted); }
 .demoTask[aria-pressed="true"] strong::after {
   content: "";
   position: absolute;
@@ -400,7 +405,7 @@ button.demoTask {
   z-index: -1;
   pointer-events: none;
   inset: 0 3%;
-  background: #d4c7fb;
+  background: #a6d4ef;
   border: 1px solid #fffa;
   border-radius: 1.2rem;
   transform: rotate(-7deg) translateY(-3%);
@@ -408,7 +413,7 @@ button.demoTask {
 }
 .demoDeck::after {
   transform: rotate(5deg);
-  background: #ffe6aa;
+  background: #ffdf95;
   animation-delay: .37s;
 }
 .demo button.demoCard {
@@ -437,10 +442,10 @@ button.demoTask {
   transform: perspective(68rem) rotateY(0deg);
   transition: transform .77s cubic-bezier(.45,.04,.14,1);
   backface-visibility: hidden;
-  background: #fff;
+  background: var(--paper);
   gap: .7rem;
 }
-.demoFace + .demoFace { --away: -180deg; background: #fcfaff; }
+.demoFace + .demoFace { --away: -180deg; background: #f2fbf6; }
 .demoFace[aria-hidden="true"] {
   pointer-events: none;
   transform: perspective(68rem) rotateY(var(--away, 180deg));
@@ -463,7 +468,7 @@ button.demoTask {
   letter-spacing: -.02em;
   gap: .48rem;
 }
-.demoStudyHeading svg { color: var(--violet); }
+.demoStudyHeading svg { color: var(--focus); }
 .demoStudyHeading small { margin-left: auto; letter-spacing: normal; }
 .demoTopics { gap: .44rem; margin: .65rem 0 .92rem; }
 .demoTopics button.pill {
@@ -476,8 +481,8 @@ button.demoTask {
 .demoTopics button:nth-child(3) { animation-delay: .41s; }
 .demoTopics button[aria-pressed="true"] {
   color: var(--focus);
-  background: #f0eaff;
-  border-color: #b598ed;
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
 }
 .demoStudy label, .demoAgenda > strong {
   display: block;
@@ -507,8 +512,8 @@ button.demoTask {
   transition: border-color .28s, box-shadow .28s;
 }
 .demoField[data-typing="true"] input {
-  border-color: #7750de;
-  box-shadow: 0 0 0 3px #b49bf74d;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px #3d9a8540;
 }
 .demoField > span {
   position: absolute;
@@ -519,7 +524,7 @@ button.demoTask {
   line-height: 1.12;
   white-space: pre;
   color: transparent;
-  border-right: 2px solid var(--violet);
+  border-right: 2px solid var(--focus);
   animation: reelCaret .7s steps(2) infinite;
   pointer-events: none;
   user-select: none;
@@ -543,7 +548,7 @@ button.demoTask {
   margin-top: .72rem;
   padding: .6rem .74rem;
   border-radius: .82rem;
-  background: #f3efff;
+  background: var(--sky-wash);
   text-wrap: pretty;
 }
 .demoFeedback strong {
@@ -555,10 +560,10 @@ button.demoTask {
   margin-bottom: .15rem;
 }
 .demoFeedback svg { width: 1rem; height: 1rem; stroke-width: 2.35; }
-.demoReview[data-result="incorrect"] .demoFeedback { background: #fff1ed; }
-.demoReview[data-result="incorrect"] strong { color: #a63930; }
-.demoReview[data-result="correct"] .demoFeedback { background: #eaf8f2; }
-.demoReview[data-result="correct"] strong { color: #16664e; }
+.demoReview[data-result="incorrect"] .demoFeedback { background: #fff3db; }
+.demoReview[data-result="incorrect"] strong { color: #80410b; }
+.demoReview[data-result="correct"] .demoFeedback { background: var(--accent-wash); }
+.demoReview[data-result="correct"] strong { color: var(--focus); }
 .demoCalendar {
   display: grid;
   grid-template-columns: 44% 1fr;
@@ -569,7 +574,7 @@ button.demoTask {
 .demoMonth {
   text-align: center;
   border-radius: .95rem;
-  background: #f5f4ff;
+  background: var(--wash);
   padding: .55rem .45rem;
 }
 .demoMonth strong { display: block; font-weight: 650; font-size: .91rem; margin-bottom: .2rem; }
@@ -590,15 +595,15 @@ button.demoTask {
   margin-top: .35rem;
   border-radius: .72rem;
   padding: .56rem .75rem;
-  background: #efe9ff;
-  color: var(--focus);
+  background: var(--sky-wash);
+  color: var(--sky);
   gap: .42rem;
   font-size: .83rem;
   font-weight: 620;
   --hover-scale: 1.02;
 }
 .demoPreview svg { width: 1.02rem; height: 1.02rem; }
-.demoPreview[aria-pressed="true"] { background: #eaf8f2; color: #16664e; }
+.demoPreview[aria-pressed="true"] { background: var(--accent-wash); color: var(--focus); }
 .demoAgenda ul { list-style: none; padding: 0; margin-top: .55rem; }
 .demoAgenda li {
   padding: 0;
@@ -637,24 +642,24 @@ button.demoTask {
 }
 .demoPointer svg {
   display: block;
-  filter: drop-shadow(0 3px 3px #3b177544);
+  filter: drop-shadow(0 3px 3px #1238514d);
   translate: -14% -14%;
   width: 100%;
   height: 100%;
-  fill: #5f43cc;
+  fill: #146da3;
   stroke-width: 1.45;
 }
 .demoPointer i {
   position: absolute;
   inset: -46% 54% 54% -46%;
   border-radius: 50%;
-  border: 2px solid #8d69f4;
+  border: 2px solid #3b96cf;
   animation: reelRipple .38s ease-out both;
 }
 .demo [data-aim] { transition: scale .19s var(--arrive), background-color .24s, box-shadow .24s; }
 .demo [data-aim][data-press] {
   scale: .945;
-  box-shadow: 0 0 0 .25rem #9061e32b;
+  box-shadow: 0 0 0 .25rem #268fa935;
   transition-duration: .12s;
 }
 .demo [data-aim="answer"][data-press] { scale: 1; }
@@ -665,6 +670,61 @@ button.demoTask {
 .demo[data-offscreen="true"] .demoStage *,
 .demo[data-offscreen="true"] .demoStage *::before,
 .demo[data-offscreen="true"] .demoStage *::after { animation-play-state: paused; }
+
+/* The examples keep their own paper, ink and marker colors on the black page. */
+@media screen {
+  html[data-theme="dark"] .demo {
+    --headline: linear-gradient(105deg, #a9e781, #7ee2b6 49%, #87cbff);
+    --underline: var(--headline);
+    --progress-fill: var(--headline);
+    --sky: #99d5ff;
+    --sky-wash: #102b3c;
+    --forest: #afe481;
+    --focus: #89e4b9;
+    --accent-wash: #10382c;
+    --accent-border: #42987a;
+    --paper: #101414;
+    --edge: #32403d;
+    --highlight: #57420c;
+    --paper-shadow: 0 14px 36px -16px #000c;
+    --date-fill: #167456;
+    --wash: #1c2423;
+    color: white;
+  }
+  html[data-theme="dark"] .demoBrand img { filter: brightness(0) invert(1); }
+  html[data-theme="dark"] .demoSatellite {
+    background: var(--paper);
+    border-color: var(--edge);
+    box-shadow: 0 0 24px #69c8b124;
+  }
+  html[data-theme="dark"] .demoSatellite:nth-of-type(3) { color: #ffd689; }
+  html[data-theme="dark"] .demoSatellite:nth-of-type(4) { color: #7dc6ff; }
+  html[data-theme="dark"] .demoSatellite:nth-of-type(5) { color: var(--focus); }
+  html[data-theme="dark"] .demoDocument::before { background: #23322f; }
+  html[data-theme="dark"] .demoPaper mark { color: white; }
+  html[data-theme="dark"] .demoDeck::before { background: #255271; border-color: #44738d; }
+  html[data-theme="dark"] .demoDeck::after { background: #655020; border-color: #8c7135; }
+  html[data-theme="dark"] .demoFace + .demoFace { background: #0f201a; }
+  html[data-theme="dark"] .demoTopics button:not([aria-pressed="true"]) {
+    color: white;
+    border-color: var(--edge);
+    background-color: var(--wash);
+  }
+  html[data-theme="dark"] .demoField input {
+    color: white;
+    background-color: #000;
+    border-color: #708583;
+  }
+  html[data-theme="dark"] .demoField input::placeholder { color: var(--muted); }
+  html[data-theme="dark"] .demoField[data-typing="true"] input,
+  html[data-theme="dark"] .demoField input:focus { border-color: var(--focus); }
+  html[data-theme="dark"] .demoReview[data-result="incorrect"] .demoFeedback { background: #3a2c13; }
+  html[data-theme="dark"] .demoReview[data-result="incorrect"] strong { color: #ffd38a; }
+  html[data-theme="dark"] .demoTrack { background: #294039; }
+}
+@media (forced-colors: active) {
+  .demoTitle em { -webkit-text-fill-color: currentColor; }
+}
 
 @keyframes reelTime {
   from { transform: scaleX(var(--start)); }
@@ -701,7 +761,7 @@ button.demoTask {
 @keyframes reelDate {
   0% { scale: .94; }
   44% { scale: 1.16; }
-  100% { scale: 1; color: white; background: var(--violet); }
+  100% { scale: 1; color: white; background: var(--date-fill); }
 }
 @keyframes reelCaret { 50% { border-color: transparent; } }
 @keyframes reelRipple {
@@ -830,6 +890,6 @@ button.demoTask {
   .demoCalendar[data-highlight="true"] :is(.demoMonth [data-event="true"], .demoAgenda time) {
     animation: reelDissolve .38s ease calc(var(--order) * .18s) backwards;
     color: white;
-    background: var(--violet);
+    background: var(--date-fill);
   }
 }
